@@ -10,6 +10,7 @@ describe("UserRoles", () => {
     expect(UserRoles.BOT).toBe(2 ** 52);
     const combined = UserRoles.BOARD_MEMBER + UserRoles.CEO + UserRoles.DEVELOPER + UserRoles.BOT + UserRoles.STAFF;
     expect(Number.isSafeInteger(combined)).toBe(true);
+    expect(JSON.parse(JSON.stringify({ roles: combined })).roles).toBe(combined);
     expect(BigInt(combined) & BigInt(UserRoles.BOARD_MEMBER)).toBe(BigInt(UserRoles.BOARD_MEMBER));
   });
 });
