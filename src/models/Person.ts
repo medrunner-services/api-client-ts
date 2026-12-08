@@ -5,6 +5,7 @@ export default Person;
 export enum UserRoles {
   CLIENT = 1 << 0,
   STAFF = 1 << 1,
+  BOARD_MEMBER = 2 ** 49,
   CEO = 2 ** 50,
   DEVELOPER = 2 ** 51,
   BOT = 2 ** 52,

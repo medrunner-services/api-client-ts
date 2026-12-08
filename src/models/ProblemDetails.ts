@@ -1,4 +1,4 @@
-import type { WirePaths } from "../contracts/ApiContract";
+import type { WireComponents, WirePaths } from "../contracts/ApiContract";
 /**
  * Structured error details returned by the Medrunner API.
  *
@@ -7,11 +7,13 @@ import type { WirePaths } from "../contracts/ApiContract";
 export type RecruitmentProblemDetails =
   WirePaths["/Staff/recruit"]["post"]["responses"][409]["content"]["application/problem+json"];
 export type RecruitmentFailureData = NonNullable<RecruitmentProblemDetails["data"]>;
+export type RankChangeDenial = WireComponents["schemas"]["RankChangeDenial"];
 // Partial keeps older servers' standard Problem Details responses compatible.
 type ProblemDetails = Partial<
   WirePaths["/Auth/exchange"]["post"]["responses"][400]["content"]["application/problem+json"]
 > & {
   data?: RecruitmentFailureData | null;
+  rankChange?: RankChangeDenial | null;
   /** Additive machine-readable reason; unknown values remain available for generic fallback. */
   reason?: string | null;
 };

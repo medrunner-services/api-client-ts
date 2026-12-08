@@ -766,6 +766,15 @@ export const routes = [
     "requestRequired": true
   },
   {
+    "path": "/Staff/discord-role-configuration",
+    "method": "GET",
+    "responses": {
+      "200": "contract104"
+    },
+    "request": null,
+    "requestRequired": false
+  },
+  {
     "path": "/Team/{id}",
     "method": "GET",
     "responses": {
@@ -1244,12 +1253,12 @@ export const routes = [
   }
 ] as const;
 export const eventValidators = {
-  "Emergency": "contract104",
-  "Team": "contract105",
-  "Staff": "contract106",
-  "Client": "contract107",
-  "ChatMessage": "contract108",
-  "AuditLog": "contract109",
-  "FannedContent": "contract110",
-  "Deployment": "contract111"
+  "Emergency": "contract105",
+  "Team": "contract106",
+  "Staff": "contract107",
+  "Client": "contract108",
+  "ChatMessage": "contract109",
+  "AuditLog": "contract110",
+  "FannedContent": "contract111",
+  "Deployment": "contract112"
 } as const;

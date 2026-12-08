@@ -2,7 +2,7 @@ import axios, { type AxiosResponse } from "axios";
 
 import { ApiContractError, assertHttpResponse } from "../contracts/ApiContract";
 import type ProblemDetails from "../models/ProblemDetails";
-import type { RecruitmentFailureData } from "../models/ProblemDetails";
+import type { RankChangeDenial, RecruitmentFailureData } from "../models/ProblemDetails";
 import type ApiResponse from "./ApiResponse";
 
 type ResponseContext = Pick<AxiosResponse, "status" | "headers"> & { data?: unknown };
@@ -104,6 +104,7 @@ function readProblemDetails(value: unknown, statusCode?: number): ProblemDetails
   if (!legacyDomain && !["type", "title", "status", "detail", "instance"].some(key => key in value)) return undefined;
   if (!["type", "title", "detail", "instance"].every(key => nullableString(value[key]))) return undefined;
   if (value.status != null && integer(value.status) === undefined) return undefined;
+  const rankChange = rankChangeDenial(value.rankChange);
   const errors: Record<string, string[]> = {};
   if (isRecord(value.errors)) {
     for (const [field, messages] of Object.entries(value.errors)) {
@@ -134,8 +135,25 @@ function readProblemDetails(value: unknown, statusCode?: number): ProblemDetails
       : recruitmentData(value.data)
         ? { data: recruitmentData(value.data) }
         : {}),
+    ...(rankChange ? { rankChange } : {}),
     ...(isRecord(value.errors) ? { errors } : {}),
   };
+}
+
+function rankChangeDenial(value: unknown): RankChangeDenial | undefined {
+  if (
+    !isRecord(value) ||
+    ![value.code, value.message, value.actorRank, value.currentRank, value.requestedRank].every(
+      v => typeof v === "string",
+    ) ||
+    !(typeof value.department === "string" || value.department === null) ||
+    !Array.isArray(value.applicableRules) ||
+    !value.applicableRules.every(
+      rule => isRecord(rule) && typeof rule.rule === "string" && typeof rule.limit === "string",
+    )
+  )
+    return undefined;
+  return value as unknown as RankChangeDenial;
 }
 
 /** Preserves the existing string error contract without ever stringifying a transport exception. */
