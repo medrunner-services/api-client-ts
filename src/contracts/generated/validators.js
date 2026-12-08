@@ -2650,7 +2650,7 @@ function validate130(data, { instancePath = "", parentData, parentDataProperty, 
   return errors === 0;
 }
 validate130.evaluated = { "props": { "certificationType": true, "acquiredOn": true }, "dynamicProps": false, "dynamicItems": false };
-var schema67 = { "enum": [0, 1, 2, 3, 20, 30, 40, 45, 50], "type": "integer", "x-enum-varnames": ["None", "Recruit", "Medrunner", "Senior", "Staff", "Supervisor", "Executive", "Cxo", "Ceo"], "x-enum-descriptions": ["No rank (not possible).", "Recruit (just joined the org).", "Medrunner (completed basic training).", "Senior Medrunner - an important or legacy member of the community.", "A staff member within a department.", "A supervisor within a department.", "An executive within a department.", "A C-level org member.", "The CEO of the org (Tr1stan)."] };
+var schema67 = { "enum": [0, 1, 2, 3, 20, 30, 40, 45, 50], "type": "integer", "x-enum-varnames": ["None", "Recruit", "Medrunner", "Senior", "Staff", "Supervisor", "Executive", "Director", "Ceo"], "x-enum-descriptions": ["No rank (not possible).", "Recruit (just joined the org).", "Medrunner (completed basic training).", "Senior Medrunner - an important or legacy member of the community.", "A staff member within a department.", "A supervisor within a department.", "An executive within a department.", "A department director.", "The CEO of the org (Tr1stan)."] };
 function validate134(data, { instancePath = "", parentData, parentDataProperty, rootData = data, dynamicAnchors = {} } = {}) {
   let vErrors = null;
   let errors = 0;
@@ -3549,7 +3549,7 @@ function validate155(data, { instancePath = "", parentData, parentDataProperty, 
 }
 validate155.evaluated = { "props": { "enacted": true, "expiration": true }, "dynamicProps": false, "dynamicItems": false };
 var schema76 = { "required": ["academy", "operations", "logistics", "hr", "moderation", "it", "media", "finance", "community"], "type": "object", "properties": { "academy": { "$ref": "#/components/schemas/DepartmentRank" }, "operations": { "$ref": "#/components/schemas/DepartmentRank" }, "logistics": { "$ref": "#/components/schemas/DepartmentRank" }, "hr": { "$ref": "#/components/schemas/DepartmentRank" }, "moderation": { "$ref": "#/components/schemas/DepartmentRank" }, "it": { "$ref": "#/components/schemas/DepartmentRank" }, "media": { "$ref": "#/components/schemas/DepartmentRank" }, "finance": { "$ref": "#/components/schemas/DepartmentRank" }, "community": { "$ref": "#/components/schemas/DepartmentRank" } } };
-var schema77 = { "enum": [0, 10, 20, 30, 40, 45], "type": "integer", "x-enum-varnames": ["None", "Assistant", "Staff", "Supervisor", "Executive", "Cxo"], "x-enum-descriptions": ["The user is not in the department.", "The user is an assistant.", "The user is a staff member.", "The user is a supervisor.", "The user is an executive.", "The user is a C-level member."] };
+var schema77 = { "enum": [0, 10, 20, 30, 40, 45], "type": "integer", "x-enum-varnames": ["None", "Assistant", "Staff", "Supervisor", "Executive", "Director"], "x-enum-descriptions": ["The user is not in the department.", "The user is an assistant.", "The user is a staff member.", "The user is a supervisor.", "The user is an executive.", "The user is a department director."] };
 function validate158(data, { instancePath = "", parentData, parentDataProperty, rootData = data, dynamicAnchors = {} } = {}) {
   let vErrors = null;
   let errors = 0;

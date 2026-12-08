@@ -120921,7 +120921,7 @@
           "Staff",
           "Supervisor",
           "Executive",
-          "Cxo"
+          "Director"
         ],
         "x-enum-descriptions": [
           "The user is not in the department.",
@@ -120929,7 +120929,7 @@
           "The user is a staff member.",
           "The user is a supervisor.",
           "The user is an executive.",
-          "The user is a C-level member."
+          "The user is a department director."
         ]
       },
       "DepartmentRoles": {
@@ -122739,7 +122739,7 @@
           "Staff",
           "Supervisor",
           "Executive",
-          "Cxo",
+          "Director",
           "Ceo"
         ],
         "x-enum-descriptions": [
@@ -122750,7 +122750,7 @@
           "A staff member within a department.",
           "A supervisor within a department.",
           "An executive within a department.",
-          "A C-level org member.",
+          "A department director.",
           "The CEO of the org (Tr1stan)."
         ]
       },
