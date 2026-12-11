@@ -25847,6 +25847,247 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/Emergency/{id}/coordinationRecipients": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        /** @description Server-assigned ID of this HTTP attempt. */
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": string[];
+                        "application/json": string[];
+                        "text/json": string[];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        /** @description Server-assigned ID of this HTTP attempt. */
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": {
+                            type?: null | string;
+                            title?: null | string;
+                            /** Format: int32 */
+                            status?: null | number;
+                            detail?: null | string;
+                            instance?: null | string;
+                            requestId: string;
+                            traceId?: null | string;
+                            /** Format: int32 */
+                            errorCode?: null | number | string;
+                            errors?: null | {
+                                [key: string]: string[];
+                            };
+                        };
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        /** @description Server-assigned ID of this HTTP attempt. */
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": {
+                            type?: null | string;
+                            title?: null | string;
+                            /** Format: int32 */
+                            status?: null | number;
+                            detail?: null | string;
+                            instance?: null | string;
+                            requestId: string;
+                            traceId?: null | string;
+                            /** Format: int32 */
+                            errorCode?: null | number | string;
+                            errors?: null | {
+                                [key: string]: string[];
+                            };
+                        };
+                    };
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        /** @description Server-assigned ID of this HTTP attempt. */
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": {
+                            type?: null | string;
+                            title?: null | string;
+                            /** Format: int32 */
+                            status?: null | number;
+                            detail?: null | string;
+                            instance?: null | string;
+                            requestId: string;
+                            traceId?: null | string;
+                            /** Format: int32 */
+                            errorCode?: null | number | string;
+                            errors?: null | {
+                                [key: string]: string[];
+                            };
+                        };
+                    };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        /** @description Server-assigned ID of this HTTP attempt. */
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": {
+                            type?: null | string;
+                            title?: null | string;
+                            /** Format: int32 */
+                            status?: null | number;
+                            detail?: null | string;
+                            instance?: null | string;
+                            requestId: string;
+                            traceId?: null | string;
+                            /** Format: int32 */
+                            errorCode?: null | number | string;
+                            errors?: null | {
+                                [key: string]: string[];
+                            };
+                        };
+                    };
+                };
+                /** @description Method Not Allowed */
+                405: {
+                    headers: {
+                        /** @description Server-assigned ID of this HTTP attempt. */
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": {
+                            type?: null | string;
+                            title?: null | string;
+                            /** Format: int32 */
+                            status?: null | number;
+                            detail?: null | string;
+                            instance?: null | string;
+                            requestId: string;
+                            traceId?: null | string;
+                            /** Format: int32 */
+                            errorCode?: null | number | string;
+                            errors?: null | {
+                                [key: string]: string[];
+                            };
+                        };
+                    };
+                };
+                /** @description Too Many Requests */
+                429: {
+                    headers: {
+                        /** @description Server-assigned ID of this HTTP attempt. */
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": {
+                            type?: null | string;
+                            title?: null | string;
+                            /** Format: int32 */
+                            status?: null | number;
+                            detail?: null | string;
+                            instance?: null | string;
+                            requestId: string;
+                            traceId?: null | string;
+                            /** Format: int32 */
+                            errorCode?: null | number | string;
+                            errors?: null | {
+                                [key: string]: string[];
+                            };
+                        };
+                    };
+                };
+                /** @description Internal Server Error */
+                500: {
+                    headers: {
+                        /** @description Server-assigned ID of this HTTP attempt. */
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": {
+                            type?: null | string;
+                            title?: null | string;
+                            /** Format: int32 */
+                            status?: null | number;
+                            detail?: null | string;
+                            instance?: null | string;
+                            requestId: string;
+                            traceId?: null | string;
+                            /** Format: int32 */
+                            errorCode?: null | number | string;
+                            errors?: null | {
+                                [key: string]: string[];
+                            };
+                        };
+                    };
+                };
+                /** @description Service Unavailable */
+                503: {
+                    headers: {
+                        /** @description Server-assigned ID of this HTTP attempt. */
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": {
+                            type?: null | string;
+                            title?: null | string;
+                            /** Format: int32 */
+                            status?: null | number;
+                            detail?: null | string;
+                            instance?: null | string;
+                            requestId: string;
+                            traceId?: null | string;
+                            /** Format: int32 */
+                            errorCode?: null | number | string;
+                            errors?: null | {
+                                [key: string]: string[];
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/Message/{id}": {
         parameters: {
             query?: never;
@@ -35912,6 +36153,10 @@ export interface components {
             scopes: string[];
         };
         AssignTeamRequest: {
+            /**
+             * @deprecated
+             * @description Deprecated and ignored, including empty lists. Eligible team members are enrolled automatically.
+             */
             staffIds: string[];
             role?: components["schemas"]["DeploymentRole"];
         };
@@ -36026,6 +36271,20 @@ export interface components {
         CertificationType: 0 | 1;
         CertifyRequest: {
             certification: components["schemas"]["CertificationType"];
+        };
+        ChatMessage: {
+            id: string;
+            /** Format: date-time */
+            created: string;
+            /** Format: date-time */
+            updated: string;
+            emergencyId: string;
+            senderId: string;
+            senderRsiHandle: null | string;
+            contents: string;
+            edited: boolean;
+            deleted: boolean;
+            senderClass: components["schemas"]["Class"];
         };
         CitizenIdCompleteRequest: {
             state: string;
@@ -36292,20 +36551,6 @@ export interface components {
             staffId: string;
             class: components["schemas"]["Class"];
         };
-        ChatMessage: {
-            id: string;
-            /** Format: date-time */
-            created: string;
-            /** Format: date-time */
-            updated: string;
-            emergencyId: string;
-            senderId: string;
-            senderRsiHandle: null | string;
-            contents: string;
-            edited: boolean;
-            deleted: boolean;
-            senderClass: components["schemas"]["Class"];
-        };
         JoinedMission: {
             id: string;
             /** Format: date-time */
@@ -36418,6 +36663,12 @@ export interface components {
             public: components["schemas"]["PublicSettings"];
             staff: components["schemas"]["StaffSettings"];
         };
+        PagedResultOfChatMessage: {
+            data: components["schemas"]["ChatMessage"][];
+            paginationToken: null | string;
+            /** Format: int32 */
+            totalCount: number | string;
+        };
         PagedResultOfClientRecord: {
             data: components["schemas"]["ClientRecord"][];
             paginationToken: null | string;
@@ -36426,12 +36677,6 @@ export interface components {
         };
         PagedResultOfEmergency: {
             data: components["schemas"]["Emergency"][];
-            paginationToken: null | string;
-            /** Format: int32 */
-            totalCount: number | string;
-        };
-        PagedResultOfChatMessage: {
-            data: components["schemas"]["ChatMessage"][];
             paginationToken: null | string;
             /** Format: int32 */
             totalCount: number | string;

@@ -36,6 +36,16 @@ export default class EmergencyEndpoint extends ApiEndpoint {
   }
 
   /**
+   * Gets the server-authorized Discord coordination audience. Trusted bot access only.
+   * Re-fetch on alert or team invalidations before reconciling membership.
+   *
+   * @param id - The emergency id
+   */
+  public async getCoordinationRecipients(id: string): Promise<ApiResponse<string[]>> {
+    return await this.getRequest<string[]>(`/${id}/coordinationRecipients`);
+  }
+
+  /**
    * Bulk fetches emergencies by id.
    *
    * @param ids - a list of emergencies to retrieve

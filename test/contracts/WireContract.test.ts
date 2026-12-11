@@ -23,6 +23,28 @@ describe("serialized .NET wire contracts", () => {
     expect(() => assertHttpResponse("GET", "/emergency/example", 200, missing)).toThrow(ApiContractError);
     expect(() => assertHttpResponse("GET", "/emergency/example", 200, fixtures.Emergency)).not.toThrow();
   });
+  it("accepts restricted emergency snapshots with explicit nulls and no location breadcrumbs", () => {
+    const restricted = {
+      ...fixtures.Emergency,
+      locationId: null,
+      locationTreeNames: [],
+      clientRsiHandle: null,
+      clientDiscordId: null,
+      clientId: null,
+      clientData: null,
+      coordinationThread: null,
+      alertMessage: null,
+      clientMessage: null,
+      afterActionReportMessage: null,
+      refusalReason: null,
+      afterActionReport: null,
+      ratingRemarks: null,
+    };
+    expect(() => assertHttpResponse("GET", "/emergency/example", 200, restricted)).not.toThrow();
+    expect(parseEvent("Emergency", restricted)).toEqual(restricted);
+    expect(restricted.locationTreeNames).toEqual([]);
+    expect(restricted.clientData).toBeNull();
+  });
   it("repairs only absent nullable legacy queue fields, including nested objects", () => {
     const legacy = JSON.parse(
       JSON.stringify(fixtures.Emergency, (_key, value) => (value === null ? undefined : value)),
@@ -62,6 +84,19 @@ describe("serialized .NET wire contracts", () => {
   it("validates realtime invalidations before accepting them", () => {
     expect(parseEvent("FannedContent", { id: "example" })).toEqual({ id: "example" });
     expect(() => parseEvent("FannedContent", {})).toThrow(ApiContractError);
+  });
+  it("reads the bot coordination audience through the API-owned response contract", async () => {
+    const config = new DefaultApiConfig({ accessToken: "fixture" });
+    const endpoint = new EmergencyEndpoint(config, new TokenManager(config));
+    const mock = new MockAdapter(axios);
+    try {
+      mock.onGet(`${config.baseUrl}/emergency/example/coordinationRecipients`).reply(200, ["fixture-discord"]);
+      const response = await endpoint.getCoordinationRecipients("example");
+      expect(response.success).toBe(true);
+      expect(response.data).toEqual(["fixture-discord"]);
+    } finally {
+      mock.restore();
+    }
   });
   it("validates a real HTTP endpoint rather than returning malformed success data", async () => {
     const config = new DefaultApiConfig({ accessToken: "fixture" });

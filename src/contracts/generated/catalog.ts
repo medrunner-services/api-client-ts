@@ -1135,6 +1135,15 @@ export const routes = [
     "requestRequired": false
   },
   {
+    "path": "/Emergency/{id}/coordinationRecipients",
+    "method": "GET",
+    "responses": {
+      "200": "contract36"
+    },
+    "request": null,
+    "requestRequired": false
+  },
+  {
     "path": "/Message/{id}",
     "method": "GET",
     "responses": {
