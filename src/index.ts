@@ -72,6 +72,7 @@ export * from "./models/Person";
 export * from "./models/Level";
 export * from "./models/ResponseRating";
 export * from "./models/Team";
+export * from "./models/TeamDeployment";
 export * from "./models/Responder";
 export * from "./models/ThreatLevel";
 export * from "./models/OrgSettings";

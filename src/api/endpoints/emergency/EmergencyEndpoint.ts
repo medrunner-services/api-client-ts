@@ -5,6 +5,7 @@ import { CancellationReason } from "../../../models/CancellationReason";
 import Emergency from "../../../models/Emergency";
 import { MissionStatus } from "../../../models/MissionStatus";
 import { ResponseRating } from "../../../models/ResponseRating";
+import type { DeploymentRecoveryRequest } from "../../../models/TeamDeployment";
 import ApiResponse from "../../ApiResponse";
 import PaginatedResponse from "../../PaginatedResponse";
 import ApiEndpoint from "../ApiEndpoint";
@@ -63,9 +64,14 @@ export default class EmergencyEndpoint extends ApiEndpoint {
    * @param id - The id of the emergency to cancel
    * @param reason - The reason the emergency was canceled
    * */
-  public async cancelEmergencyWithReason(id: string, reason: CancellationReason): Promise<ApiResponse> {
+  public async cancelEmergencyWithReason(
+    id: string,
+    reason: CancellationReason,
+    recovery?: DeploymentRecoveryRequest[],
+  ): Promise<ApiResponse> {
     return await this.postRequest(`/${id}/cancelWithReason`, {
       reason: reason,
+      recovery,
     });
   }
 
