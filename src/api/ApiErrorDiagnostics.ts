@@ -1,6 +1,6 @@
 import axios, { type AxiosResponse } from "axios";
 
-import { ApiContractError, assertHttpResponse } from "../contracts/ApiContract";
+import { ApiContractError, assertHttpResponse, parseTeam } from "../contracts/ApiContract";
 import type ProblemDetails from "../models/ProblemDetails";
 import type { RankChangeDenial, RecruitmentFailureData } from "../models/ProblemDetails";
 import type ApiResponse from "./ApiResponse";
@@ -136,8 +136,18 @@ function readProblemDetails(value: unknown, statusCode?: number): ProblemDetails
         ? { data: recruitmentData(value.data) }
         : {}),
     ...(rankChange ? { rankChange } : {}),
+    ...(value.team === null ? { team: null } : deploymentTeam(value.team)),
     ...(isRecord(value.errors) ? { errors } : {}),
   };
+}
+
+function deploymentTeam(value: unknown): Pick<ProblemDetails, "team"> {
+  if (value === undefined) return {};
+  try {
+    return { team: parseTeam(value) };
+  } catch {
+    return {};
+  }
 }
 
 function rankChangeDenial(value: unknown): RankChangeDenial | undefined {

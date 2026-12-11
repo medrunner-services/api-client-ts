@@ -1,7 +1,7 @@
 // Generated from the API contracts. Do not edit.
 export const routes = [
   {
-    "path": "/Team",
+    "path": "/Staff/discord-role-configuration",
     "method": "GET",
     "responses": {
       "200": "contract0"
@@ -11,18 +11,27 @@ export const routes = [
   },
   {
     "path": "/Team",
+    "method": "GET",
+    "responses": {
+      "200": "contract1"
+    },
+    "request": null,
+    "requestRequired": false
+  },
+  {
+    "path": "/Team",
     "method": "POST",
     "responses": {
-      "201": "contract0"
+      "201": "contract1"
     },
-    "request": "contract1",
+    "request": "contract3",
     "requestRequired": true
   },
   {
     "path": "/Team/active",
     "method": "GET",
     "responses": {
-      "200": "contract2"
+      "200": "contract4"
     },
     "request": null,
     "requestRequired": false
@@ -31,18 +40,18 @@ export const routes = [
     "path": "/Team/dispatch",
     "method": "POST",
     "responses": {
-      "201": "contract0"
+      "201": "contract1"
     },
-    "request": "contract3",
+    "request": "contract5",
     "requestRequired": true
   },
   {
     "path": "/Team/join/request",
     "method": "POST",
     "responses": {
-      "200": "contract0"
+      "200": "contract1"
     },
-    "request": "contract4",
+    "request": "contract6",
     "requestRequired": true
   },
   {
@@ -58,9 +67,9 @@ export const routes = [
     "path": "/Team/join/accept",
     "method": "POST",
     "responses": {
-      "200": "contract0"
+      "200": "contract1"
     },
-    "request": "contract5",
+    "request": "contract7",
     "requestRequired": true
   },
   {
@@ -69,43 +78,43 @@ export const routes = [
     "responses": {
       "200": null
     },
-    "request": "contract6",
+    "request": "contract8",
     "requestRequired": true
   },
   {
     "path": "/Team/dispatch/join/accept",
     "method": "POST",
     "responses": {
-      "200": "contract0"
+      "200": "contract1"
     },
-    "request": "contract7",
+    "request": "contract9",
     "requestRequired": true
   },
   {
     "path": "/Team/dispatch/join/deny",
     "method": "POST",
     "responses": {
-      "200": "contract0"
+      "200": "contract1"
     },
-    "request": "contract8",
+    "request": "contract10",
     "requestRequired": true
   },
   {
     "path": "/Team/add",
     "method": "POST",
     "responses": {
-      "200": "contract0"
+      "200": "contract1"
     },
-    "request": "contract9",
+    "request": "contract11",
     "requestRequired": true
   },
   {
     "path": "/Team/dispatch/add",
     "method": "POST",
     "responses": {
-      "200": "contract0"
+      "200": "contract1"
     },
-    "request": "contract10",
+    "request": "contract12",
     "requestRequired": true
   },
   {
@@ -123,47 +132,20 @@ export const routes = [
     "responses": {
       "200": null
     },
-    "request": "contract11",
+    "request": "contract13",
     "requestRequired": true
   },
   {
     "path": "/Team/dispatch/split",
     "method": "POST",
     "responses": {
-      "200": "contract12"
+      "200": "contract14"
     },
-    "request": "contract13",
+    "request": "contract15",
     "requestRequired": true
   },
   {
     "path": "/Stats/monthly",
-    "method": "GET",
-    "responses": {
-      "200": "contract15"
-    },
-    "request": null,
-    "requestRequired": false
-  },
-  {
-    "path": "/Stats/monthly/leaders",
-    "method": "GET",
-    "responses": {
-      "200": "contract16"
-    },
-    "request": null,
-    "requestRequired": false
-  },
-  {
-    "path": "/Stats/monthly/top",
-    "method": "GET",
-    "responses": {
-      "200": "contract15"
-    },
-    "request": null,
-    "requestRequired": false
-  },
-  {
-    "path": "/Stats/teammates",
     "method": "GET",
     "responses": {
       "200": "contract17"
@@ -172,7 +154,7 @@ export const routes = [
     "requestRequired": false
   },
   {
-    "path": "/Staff",
+    "path": "/Stats/monthly/leaders",
     "method": "GET",
     "responses": {
       "200": "contract18"
@@ -181,7 +163,16 @@ export const routes = [
     "requestRequired": false
   },
   {
-    "path": "/Staff/history",
+    "path": "/Stats/monthly/top",
+    "method": "GET",
+    "responses": {
+      "200": "contract17"
+    },
+    "request": null,
+    "requestRequired": false
+  },
+  {
+    "path": "/Stats/teammates",
     "method": "GET",
     "responses": {
       "200": "contract19"
@@ -190,30 +181,48 @@ export const routes = [
     "requestRequired": false
   },
   {
+    "path": "/Staff",
+    "method": "GET",
+    "responses": {
+      "200": "contract20"
+    },
+    "request": null,
+    "requestRequired": false
+  },
+  {
+    "path": "/Staff/history",
+    "method": "GET",
+    "responses": {
+      "200": "contract21"
+    },
+    "request": null,
+    "requestRequired": false
+  },
+  {
     "path": "/Staff/recruit",
     "method": "POST",
     "responses": {
-      "201": "contract18"
+      "201": "contract20"
     },
-    "request": "contract20",
+    "request": "contract22",
     "requestRequired": true
   },
   {
     "path": "/Staff/reinstate",
     "method": "POST",
     "responses": {
-      "200": "contract18"
+      "200": "contract20"
     },
-    "request": "contract21",
+    "request": "contract23",
     "requestRequired": true
   },
   {
     "path": "/Staff/profile/pronouns",
     "method": "POST",
     "responses": {
-      "200": "contract18"
+      "200": "contract20"
     },
-    "request": "contract22",
+    "request": "contract24",
     "requestRequired": true
   },
   {
@@ -222,23 +231,23 @@ export const routes = [
     "responses": {
       "200": null
     },
-    "request": "contract23",
+    "request": "contract25",
     "requestRequired": true
   },
   {
     "path": "/Staff/settings/staffPortal",
     "method": "PUT",
     "responses": {
-      "200": "contract18"
+      "200": "contract20"
     },
-    "request": "contract24",
+    "request": "contract26",
     "requestRequired": true
   },
   {
     "path": "/Staff/meta/medals",
     "method": "GET",
     "responses": {
-      "200": "contract32"
+      "200": "contract34"
     },
     "request": null,
     "requestRequired": false
@@ -247,7 +256,7 @@ export const routes = [
     "path": "/Code/redeemed",
     "method": "GET",
     "responses": {
-      "200": "contract33"
+      "200": "contract35"
     },
     "request": null,
     "requestRequired": false
@@ -256,16 +265,16 @@ export const routes = [
     "path": "/Code/bulk",
     "method": "POST",
     "responses": {
-      "200": "contract34"
+      "200": "contract36"
     },
-    "request": "contract35",
+    "request": "contract37",
     "requestRequired": true
   },
   {
     "path": "/OrgSettings/public",
     "method": "GET",
     "responses": {
-      "200": "contract36"
+      "200": "contract38"
     },
     "request": null,
     "requestRequired": false
@@ -274,7 +283,7 @@ export const routes = [
     "path": "/OrgSettings/staff",
     "method": "GET",
     "responses": {
-      "200": "contract37"
+      "200": "contract39"
     },
     "request": null,
     "requestRequired": false
@@ -283,187 +292,187 @@ export const routes = [
     "path": "/OrgSettings/public/status",
     "method": "PUT",
     "responses": {
-      "200": "contract38"
+      "200": "contract40"
     },
-    "request": "contract39",
+    "request": "contract41",
     "requestRequired": true
   },
   {
     "path": "/OrgSettings/public/emergenciesEnabled",
     "method": "PUT",
     "responses": {
-      "200": "contract38"
+      "200": "contract40"
     },
-    "request": "contract40",
+    "request": "contract42",
     "requestRequired": true
   },
   {
     "path": "/OrgSettings/public/anonymousAlertsEnabled",
     "method": "PUT",
     "responses": {
-      "200": "contract38"
+      "200": "contract40"
     },
-    "request": "contract41",
+    "request": "contract43",
     "requestRequired": true
   },
   {
     "path": "/OrgSettings/public/motd",
     "method": "PUT",
     "responses": {
-      "200": "contract38"
+      "200": "contract40"
     },
-    "request": "contract42",
+    "request": "contract44",
     "requestRequired": true
   },
   {
     "path": "/OrgSettings/public/locations",
     "method": "PUT",
     "responses": {
-      "200": "contract38"
+      "200": "contract40"
     },
-    "request": "contract43",
+    "request": "contract45",
     "requestRequired": true
   },
   {
     "path": "/OrgSettings/public/locationTypes",
     "method": "PUT",
     "responses": {
-      "200": "contract38"
+      "200": "contract40"
     },
-    "request": "contract44",
+    "request": "contract46",
     "requestRequired": true
   },
   {
     "path": "/OrgSettings/public/registrationEnabled",
     "method": "PUT",
     "responses": {
-      "200": "contract38"
+      "200": "contract40"
     },
-    "request": "contract45",
+    "request": "contract47",
     "requestRequired": true
   },
   {
     "path": "/OrgSettings/staff/motd",
     "method": "PUT",
     "responses": {
-      "200": "contract38"
+      "200": "contract40"
     },
-    "request": "contract42",
+    "request": "contract44",
     "requestRequired": true
   },
   {
     "path": "/OrgSettings/staff/beaconsEnabled",
     "method": "PUT",
     "responses": {
-      "200": "contract38"
+      "200": "contract40"
     },
-    "request": "contract46",
+    "request": "contract48",
     "requestRequired": true
   },
   {
     "path": "/OrgSettings/staff/certifications/basicCertificationEnabled",
     "method": "PUT",
     "responses": {
-      "200": "contract38"
+      "200": "contract40"
     },
-    "request": "contract47",
+    "request": "contract49",
     "requestRequired": true
   },
   {
     "path": "/OrgSettings/staff/training/registrationCutoffWindow",
     "method": "PUT",
     "responses": {
-      "200": "contract38"
+      "200": "contract40"
     },
-    "request": "contract48",
+    "request": "contract50",
     "requestRequired": true
   },
   {
     "path": "/OrgSettings/staff/team/alertMaxSize",
     "method": "PUT",
     "responses": {
-      "200": "contract38"
+      "200": "contract40"
     },
-    "request": "contract49",
+    "request": "contract51",
     "requestRequired": true
   },
   {
     "path": "/OrgSettings/staff/team/beaconMaxSize",
     "method": "PUT",
     "responses": {
-      "200": "contract38"
+      "200": "contract40"
     },
-    "request": "contract50",
+    "request": "contract52",
     "requestRequired": true
   },
   {
     "path": "/OrgSettings/staff/team/trainingMaxSize",
     "method": "PUT",
     "responses": {
-      "200": "contract38"
+      "200": "contract40"
     },
-    "request": "contract51",
+    "request": "contract53",
     "requestRequired": true
   },
   {
     "path": "/OrgSettings/staff/team/enforceHardCap",
     "method": "PUT",
     "responses": {
-      "200": "contract38"
+      "200": "contract40"
     },
-    "request": "contract52",
+    "request": "contract54",
     "requestRequired": true
   },
   {
     "path": "/OrgSettings/staff/team/enforceTeams",
     "method": "PUT",
     "responses": {
-      "200": "contract38"
+      "200": "contract40"
     },
-    "request": "contract53",
+    "request": "contract55",
     "requestRequired": true
   },
   {
     "path": "/OrgSettings/staff/team/autoOrder",
     "method": "PUT",
     "responses": {
-      "200": "contract38"
+      "200": "contract40"
     },
-    "request": "contract54",
+    "request": "contract56",
     "requestRequired": true
   },
   {
     "path": "/OrgSettings/staff/team/requiredCertifications",
     "method": "PUT",
     "responses": {
-      "200": "contract38"
+      "200": "contract40"
     },
-    "request": "contract55",
+    "request": "contract57",
     "requestRequired": true
   },
   {
     "path": "/OrgSettings/staff/ships",
     "method": "PUT",
     "responses": {
-      "200": "contract38"
+      "200": "contract40"
     },
-    "request": "contract56",
+    "request": "contract58",
     "requestRequired": true
   },
   {
     "path": "/OrgSettings/staff/units",
     "method": "PUT",
     "responses": {
-      "200": "contract38"
+      "200": "contract40"
     },
-    "request": "contract57",
+    "request": "contract59",
     "requestRequired": true
   },
   {
     "path": "/Emergency/bulk",
     "method": "GET",
     "responses": {
-      "200": "contract59"
+      "200": "contract61"
     },
     "request": null,
     "requestRequired": false
@@ -472,7 +481,7 @@ export const routes = [
     "path": "/Emergency/active",
     "method": "GET",
     "responses": {
-      "200": "contract60"
+      "200": "contract62"
     },
     "request": null,
     "requestRequired": false
@@ -481,7 +490,7 @@ export const routes = [
     "path": "/Emergency/complete",
     "method": "GET",
     "responses": {
-      "200": "contract60"
+      "200": "contract62"
     },
     "request": null,
     "requestRequired": false
@@ -490,7 +499,7 @@ export const routes = [
     "path": "/Emergency/client",
     "method": "GET",
     "responses": {
-      "200": "contract60"
+      "200": "contract62"
     },
     "request": null,
     "requestRequired": false
@@ -499,7 +508,7 @@ export const routes = [
     "path": "/Emergency/responder",
     "method": "GET",
     "responses": {
-      "200": "contract60"
+      "200": "contract62"
     },
     "request": null,
     "requestRequired": false
@@ -508,34 +517,34 @@ export const routes = [
     "path": "/Emergency",
     "method": "POST",
     "responses": {
-      "201": "contract58"
+      "201": "contract60"
     },
-    "request": "contract61",
+    "request": "contract63",
     "requestRequired": true
   },
   {
     "path": "/Emergency/beacon",
     "method": "POST",
     "responses": {
-      "201": "contract58"
+      "201": "contract60"
     },
-    "request": "contract62",
+    "request": "contract64",
     "requestRequired": true
   },
   {
     "path": "/Emergency/evaluation",
     "method": "POST",
     "responses": {
-      "201": "contract58"
+      "201": "contract60"
     },
-    "request": "contract61",
+    "request": "contract63",
     "requestRequired": true
   },
   {
     "path": "/Client",
     "method": "GET",
     "responses": {
-      "200": "contract77"
+      "200": "contract80"
     },
     "request": null,
     "requestRequired": false
@@ -553,7 +562,7 @@ export const routes = [
     "path": "/Client/blocked",
     "method": "GET",
     "responses": {
-      "200": "contract78"
+      "200": "contract81"
     },
     "request": null,
     "requestRequired": false
@@ -562,7 +571,7 @@ export const routes = [
     "path": "/Client/history",
     "method": "GET",
     "responses": {
-      "200": "contract79"
+      "200": "contract82"
     },
     "request": null,
     "requestRequired": false
@@ -571,9 +580,9 @@ export const routes = [
     "path": "/Client/link",
     "method": "POST",
     "responses": {
-      "200": "contract77"
+      "200": "contract80"
     },
-    "request": "contract80",
+    "request": "contract83",
     "requestRequired": true
   },
   {
@@ -591,56 +600,29 @@ export const routes = [
     "responses": {
       "200": null
     },
-    "request": "contract81",
+    "request": "contract84",
     "requestRequired": true
   },
   {
     "path": "/ChatMessage",
     "method": "POST",
     "responses": {
-      "201": "contract82"
+      "201": "contract85"
     },
-    "request": "contract85",
+    "request": "contract88",
     "requestRequired": true
   },
   {
     "path": "/Block/user/blocked",
     "method": "GET",
     "responses": {
-      "200": "contract78"
+      "200": "contract81"
     },
     "request": null,
     "requestRequired": false
   },
   {
     "path": "/Block/user",
-    "method": "GET",
-    "responses": {
-      "200": "contract87"
-    },
-    "request": null,
-    "requestRequired": false
-  },
-  {
-    "path": "/Block/user",
-    "method": "POST",
-    "responses": {
-      "201": "contract88"
-    },
-    "request": "contract89",
-    "requestRequired": true
-  },
-  {
-    "path": "/Block/org/blocked",
-    "method": "GET",
-    "responses": {
-      "200": "contract78"
-    },
-    "request": null,
-    "requestRequired": false
-  },
-  {
-    "path": "/Block/org",
     "method": "GET",
     "responses": {
       "200": "contract90"
@@ -649,12 +631,39 @@ export const routes = [
     "requestRequired": false
   },
   {
-    "path": "/Block/org",
+    "path": "/Block/user",
     "method": "POST",
     "responses": {
       "201": "contract91"
     },
     "request": "contract92",
+    "requestRequired": true
+  },
+  {
+    "path": "/Block/org/blocked",
+    "method": "GET",
+    "responses": {
+      "200": "contract81"
+    },
+    "request": null,
+    "requestRequired": false
+  },
+  {
+    "path": "/Block/org",
+    "method": "GET",
+    "responses": {
+      "200": "contract93"
+    },
+    "request": null,
+    "requestRequired": false
+  },
+  {
+    "path": "/Block/org",
+    "method": "POST",
+    "responses": {
+      "201": "contract94"
+    },
+    "request": "contract95",
     "requestRequired": true
   },
   {
@@ -667,10 +676,37 @@ export const routes = [
     "requestRequired": false
   },
   {
+    "path": "/Auth/cid/signin/start",
+    "method": "POST",
+    "responses": {
+      "200": null
+    },
+    "request": "contract96",
+    "requestRequired": true
+  },
+  {
+    "path": "/Auth/cid/link/start",
+    "method": "POST",
+    "responses": {
+      "200": null
+    },
+    "request": "contract96",
+    "requestRequired": true
+  },
+  {
+    "path": "/Auth/cid/complete",
+    "method": "POST",
+    "responses": {
+      "200": null
+    },
+    "request": "contract97",
+    "requestRequired": true
+  },
+  {
     "path": "/Auth/signin",
     "method": "GET",
     "responses": {
-      "200": "contract93"
+      "200": "contract98"
     },
     "request": null,
     "requestRequired": false
@@ -679,7 +715,7 @@ export const routes = [
     "path": "/Auth/signin/cid",
     "method": "GET",
     "responses": {
-      "200": "contract93"
+      "200": null
     },
     "request": null,
     "requestRequired": false
@@ -690,56 +726,20 @@ export const routes = [
     "responses": {
       "204": null
     },
-    "request": "contract94",
+    "request": "contract99",
     "requestRequired": false
   },
   {
     "path": "/Auth/register",
     "method": "GET",
     "responses": {
-      "200": "contract93"
+      "200": "contract98"
     },
     "request": null,
     "requestRequired": false
   },
   {
     "path": "/Auth/apiTokens",
-    "method": "GET",
-    "responses": {
-      "200": "contract95"
-    },
-    "request": null,
-    "requestRequired": false
-  },
-  {
-    "path": "/Auth/apiTokens",
-    "method": "POST",
-    "responses": {
-      "201": "contract96"
-    },
-    "request": "contract97",
-    "requestRequired": true
-  },
-  {
-    "path": "/Auth/exchange",
-    "method": "POST",
-    "responses": {
-      "200": "contract93"
-    },
-    "request": "contract98",
-    "requestRequired": false
-  },
-  {
-    "path": "/Auth/impersonate",
-    "method": "POST",
-    "responses": {
-      "200": "contract93"
-    },
-    "request": "contract99",
-    "requestRequired": true
-  },
-  {
-    "path": "/Auth/permissions",
     "method": "GET",
     "responses": {
       "200": "contract100"
@@ -748,7 +748,7 @@ export const routes = [
     "requestRequired": false
   },
   {
-    "path": "/AuditLog/botInteraction",
+    "path": "/Auth/apiTokens",
     "method": "POST",
     "responses": {
       "201": "contract101"
@@ -757,28 +757,55 @@ export const routes = [
     "requestRequired": true
   },
   {
-    "path": "/Admin/auth/bypass",
+    "path": "/Auth/exchange",
     "method": "POST",
     "responses": {
-      "200": null
+      "200": "contract98"
     },
     "request": "contract103",
+    "requestRequired": false
+  },
+  {
+    "path": "/Auth/impersonate",
+    "method": "POST",
+    "responses": {
+      "200": "contract98"
+    },
+    "request": "contract104",
     "requestRequired": true
   },
   {
-    "path": "/Staff/discord-role-configuration",
+    "path": "/Auth/permissions",
     "method": "GET",
     "responses": {
-      "200": "contract104"
+      "200": "contract105"
     },
     "request": null,
     "requestRequired": false
   },
   {
+    "path": "/AuditLog/botInteraction",
+    "method": "POST",
+    "responses": {
+      "201": "contract106"
+    },
+    "request": "contract107",
+    "requestRequired": true
+  },
+  {
+    "path": "/Admin/auth/bypass",
+    "method": "POST",
+    "responses": {
+      "200": null
+    },
+    "request": "contract108",
+    "requestRequired": true
+  },
+  {
     "path": "/Team/{id}",
     "method": "GET",
     "responses": {
-      "200": "contract0"
+      "200": "contract1"
     },
     "request": null,
     "requestRequired": false
@@ -787,7 +814,7 @@ export const routes = [
     "path": "/Team/setLead/{newTeamLeadId}",
     "method": "POST",
     "responses": {
-      "200": "contract0"
+      "200": "contract1"
     },
     "request": null,
     "requestRequired": false
@@ -823,9 +850,9 @@ export const routes = [
     "path": "/Team/{id}/voiceChannel",
     "method": "PATCH",
     "responses": {
-      "200": "contract0"
+      "200": "contract1"
     },
-    "request": "contract14",
+    "request": "contract16",
     "requestRequired": true
   },
   {
@@ -841,7 +868,7 @@ export const routes = [
     "path": "/Staff/discordId/{discordId}",
     "method": "GET",
     "responses": {
-      "200": "contract18"
+      "200": "contract20"
     },
     "request": null,
     "requestRequired": false
@@ -850,7 +877,7 @@ export const routes = [
     "path": "/Staff/rsiHandle/{handle}",
     "method": "GET",
     "responses": {
-      "200": "contract18"
+      "200": "contract20"
     },
     "request": null,
     "requestRequired": false
@@ -859,7 +886,7 @@ export const routes = [
     "path": "/Staff/{id}",
     "method": "GET",
     "responses": {
-      "200": "contract18"
+      "200": "contract20"
     },
     "request": null,
     "requestRequired": false
@@ -877,70 +904,70 @@ export const routes = [
     "path": "/Staff/{id}/setRank",
     "method": "POST",
     "responses": {
-      "200": "contract18"
+      "200": "contract20"
     },
-    "request": "contract25",
+    "request": "contract27",
     "requestRequired": true
   },
   {
     "path": "/Staff/{id}/department",
     "method": "POST",
     "responses": {
-      "200": "contract18"
+      "200": "contract20"
     },
-    "request": "contract26",
+    "request": "contract28",
     "requestRequired": true
   },
   {
     "path": "/Staff/{id}/certification/add",
     "method": "POST",
     "responses": {
-      "200": "contract18"
+      "200": "contract20"
     },
-    "request": "contract27",
+    "request": "contract29",
     "requestRequired": true
   },
   {
     "path": "/Staff/{id}/certification/remove",
     "method": "POST",
     "responses": {
-      "200": "contract18"
+      "200": "contract20"
     },
-    "request": "contract27",
+    "request": "contract29",
     "requestRequired": true
   },
   {
     "path": "/Staff/{id}/update/rsiHandle",
     "method": "POST",
     "responses": {
-      "200": "contract18"
+      "200": "contract20"
     },
-    "request": "contract28",
+    "request": "contract30",
     "requestRequired": true
   },
   {
     "path": "/Staff/{id}/update/discordId",
     "method": "POST",
     "responses": {
-      "200": "contract18"
+      "200": "contract20"
     },
-    "request": "contract29",
+    "request": "contract31",
     "requestRequired": true
   },
   {
     "path": "/Staff/{id}/suspension/add",
     "method": "POST",
     "responses": {
-      "200": "contract30"
+      "200": "contract32"
     },
-    "request": "contract31",
+    "request": "contract33",
     "requestRequired": true
   },
   {
     "path": "/Staff/{id}/suspension/remove",
     "method": "POST",
     "responses": {
-      "200": "contract18"
+      "200": "contract20"
     },
     "request": null,
     "requestRequired": false
@@ -958,7 +985,7 @@ export const routes = [
     "path": "/Code/redeemed/{userId}",
     "method": "GET",
     "responses": {
-      "200": "contract33"
+      "200": "contract35"
     },
     "request": null,
     "requestRequired": false
@@ -967,7 +994,7 @@ export const routes = [
     "path": "/Emergency/{id}",
     "method": "GET",
     "responses": {
-      "200": "contract58"
+      "200": "contract60"
     },
     "request": null,
     "requestRequired": false
@@ -976,7 +1003,7 @@ export const routes = [
     "path": "/Emergency/{id}/client",
     "method": "GET",
     "responses": {
-      "200": "contract63"
+      "200": "contract65"
     },
     "request": null,
     "requestRequired": false
@@ -985,9 +1012,9 @@ export const routes = [
     "path": "/Emergency/{id}/messages",
     "method": "PATCH",
     "responses": {
-      "200": "contract58"
+      "200": "contract60"
     },
-    "request": "contract64",
+    "request": "contract66",
     "requestRequired": true
   },
   {
@@ -996,7 +1023,7 @@ export const routes = [
     "responses": {
       "200": null
     },
-    "request": "contract65",
+    "request": "contract67",
     "requestRequired": true
   },
   {
@@ -1005,7 +1032,7 @@ export const routes = [
     "responses": {
       "200": null
     },
-    "request": "contract66",
+    "request": "contract68",
     "requestRequired": true
   },
   {
@@ -1014,7 +1041,7 @@ export const routes = [
     "responses": {
       "200": null
     },
-    "request": null,
+    "request": "contract69",
     "requestRequired": false
   },
   {
@@ -1023,7 +1050,7 @@ export const routes = [
     "responses": {
       "200": null
     },
-    "request": "contract67",
+    "request": "contract70",
     "requestRequired": true
   },
   {
@@ -1032,14 +1059,14 @@ export const routes = [
     "responses": {
       "200": null
     },
-    "request": "contract67",
+    "request": "contract70",
     "requestRequired": true
   },
   {
     "path": "/Emergency/{id}/accept",
     "method": "POST",
     "responses": {
-      "200": "contract58"
+      "200": "contract60"
     },
     "request": null,
     "requestRequired": false
@@ -1059,7 +1086,7 @@ export const routes = [
     "responses": {
       "200": null
     },
-    "request": "contract68",
+    "request": "contract71",
     "requestRequired": true
   },
   {
@@ -1068,41 +1095,50 @@ export const routes = [
     "responses": {
       "200": null
     },
-    "request": "contract69",
+    "request": "contract72",
     "requestRequired": true
   },
   {
     "path": "/Emergency/{id}/aar",
     "method": "PUT",
     "responses": {
-      "200": "contract70"
+      "200": "contract73"
     },
-    "request": "contract71",
+    "request": "contract74",
     "requestRequired": true
   },
   {
     "path": "/Emergency/{id}/aar/resource",
     "method": "POST",
     "responses": {
-      "200": "contract70"
+      "200": "contract73"
     },
-    "request": "contract72",
+    "request": "contract75",
     "requestRequired": true
   },
   {
     "path": "/Emergency/{id}/assign",
     "method": "POST",
     "responses": {
-      "201": "contract73"
+      "201": "contract76"
     },
-    "request": "contract74",
+    "request": "contract77",
     "requestRequired": true
   },
   {
     "path": "/Emergency/{id}/teamDetails",
     "method": "GET",
     "responses": {
-      "200": "contract75"
+      "200": "contract78"
+    },
+    "request": null,
+    "requestRequired": false
+  },
+  {
+    "path": "/Emergency/{id}/coordinationRecipients",
+    "method": "GET",
+    "responses": {
+      "200": "contract36"
     },
     "request": null,
     "requestRequired": false
@@ -1111,7 +1147,7 @@ export const routes = [
     "path": "/Message/{id}",
     "method": "GET",
     "responses": {
-      "200": "contract76"
+      "200": "contract79"
     },
     "request": null,
     "requestRequired": false
@@ -1120,7 +1156,7 @@ export const routes = [
     "path": "/Client/{id}",
     "method": "GET",
     "responses": {
-      "200": "contract77"
+      "200": "contract80"
     },
     "request": null,
     "requestRequired": false
@@ -1129,7 +1165,7 @@ export const routes = [
     "path": "/ChatMessage/{id}",
     "method": "GET",
     "responses": {
-      "200": "contract82"
+      "200": "contract85"
     },
     "request": null,
     "requestRequired": false
@@ -1138,9 +1174,9 @@ export const routes = [
     "path": "/ChatMessage/{id}",
     "method": "PUT",
     "responses": {
-      "200": "contract82"
+      "200": "contract85"
     },
-    "request": "contract83",
+    "request": "contract86",
     "requestRequired": true
   },
   {
@@ -1156,7 +1192,7 @@ export const routes = [
     "path": "/ChatMessage/conversation/{emergencyId}",
     "method": "GET",
     "responses": {
-      "200": "contract84"
+      "200": "contract87"
     },
     "request": null,
     "requestRequired": false
@@ -1165,7 +1201,7 @@ export const routes = [
     "path": "/Block/{id}",
     "method": "GET",
     "responses": {
-      "200": "contract86"
+      "200": "contract89"
     },
     "request": null,
     "requestRequired": false
@@ -1183,18 +1219,18 @@ export const routes = [
     "path": "/Block/user/{id}",
     "method": "PUT",
     "responses": {
-      "201": "contract88"
+      "201": "contract91"
     },
-    "request": "contract89",
+    "request": "contract92",
     "requestRequired": true
   },
   {
     "path": "/Block/org/{id}",
     "method": "PUT",
     "responses": {
-      "201": "contract91"
+      "201": "contract94"
     },
-    "request": "contract92",
+    "request": "contract95",
     "requestRequired": true
   },
   {
@@ -1210,10 +1246,28 @@ export const routes = [
     "path": "/Admin/apiToken/{userId}",
     "method": "POST",
     "responses": {
-      "201": "contract96"
+      "201": "contract101"
     },
     "request": null,
     "requestRequired": false
+  },
+  {
+    "path": "/Team/{teamId}/deployment/{deploymentId}/embark",
+    "method": "POST",
+    "responses": {
+      "200": "contract1"
+    },
+    "request": "contract2",
+    "requestRequired": true
+  },
+  {
+    "path": "/Team/{teamId}/deployment/{deploymentId}/recover",
+    "method": "POST",
+    "responses": {
+      "200": "contract1"
+    },
+    "request": "contract2",
+    "requestRequired": true
   },
   {
     "path": "/Team/dispatch/{teamId}/status/{newStatus}",
@@ -1230,14 +1284,14 @@ export const routes = [
     "responses": {
       "200": null
     },
-    "request": "contract68",
+    "request": "contract71",
     "requestRequired": true
   },
   {
     "path": "/Emergency/{id}/aar/resource/{resourceId}",
     "method": "DELETE",
     "responses": {
-      "200": "contract70"
+      "200": "contract73"
     },
     "request": null,
     "requestRequired": false
@@ -1253,12 +1307,12 @@ export const routes = [
   }
 ] as const;
 export const eventValidators = {
-  "Emergency": "contract105",
-  "Team": "contract106",
-  "Staff": "contract107",
-  "Client": "contract108",
-  "ChatMessage": "contract109",
-  "AuditLog": "contract110",
-  "FannedContent": "contract111",
-  "Deployment": "contract112"
+  "Emergency": "contract109",
+  "Team": "contract110",
+  "Staff": "contract111",
+  "Client": "contract112",
+  "ChatMessage": "contract113",
+  "AuditLog": "contract114",
+  "FannedContent": "contract115",
+  "Deployment": "contract116"
 } as const;

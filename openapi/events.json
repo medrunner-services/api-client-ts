@@ -519,6 +519,66 @@
       "order": {
         "type": "integer"
       },
+      "currentDeployment": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "emergencyId": {
+            "type": "string"
+          },
+          "missionName": {
+            "type": "string"
+          },
+          "role": {
+            "type": "integer"
+          },
+          "phase": {
+            "type": "integer"
+          },
+          "assignedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "embarkedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "returningAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "arrivedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "emergencyId",
+          "missionName",
+          "role",
+          "phase",
+          "assignedAt",
+          "embarkedAt",
+          "returningAt",
+          "arrivedAt"
+        ],
+        "default": null
+      },
       "teamName": {
         "type": [
           "string",
@@ -538,6 +598,7 @@
       "teamId",
       "discordVoiceChannelId",
       "order",
+      "currentDeployment",
       "teamName"
     ]
   },

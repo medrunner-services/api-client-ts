@@ -135,6 +135,18 @@ export interface Team {
   teamId: number;
   discordVoiceChannelId: string | null;
   order: number;
+  currentDeployment: {
+    id: string;
+    emergencyId: string;
+    missionName: string;
+    role: number;
+    phase: number;
+    assignedAt: string;
+    embarkedAt: string | null;
+    returningAt: string | null;
+    arrivedAt: string | null;
+    [k: string]: unknown;
+  } | null;
   teamName: string | null;
   [k: string]: unknown;
 }

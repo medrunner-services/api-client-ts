@@ -129,6 +129,12 @@ function allowsNull(schema: Schema): boolean {
 }
 
 /** Validates authentication responses even when a portal performs the initial cookie sign-in with fetch. */
+/** Validates authorized team state from command responses and conflict metadata. */
+export function parseTeam(value: unknown): components["schemas"]["Team"] {
+  assertHttpResponse("GET", "/Team/current", 200, value);
+  return value as components["schemas"]["Team"];
+}
+
 export function parseTokenGrant(value: unknown): components["schemas"]["TokenPair"] {
   assertHttpResponse("POST", "/auth/exchange", 200, value);
   return value as components["schemas"]["TokenPair"];

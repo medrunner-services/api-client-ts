@@ -5,6 +5,7 @@ import { CancellationReason } from "../../../models/CancellationReason";
 import Emergency from "../../../models/Emergency";
 import { MissionStatus } from "../../../models/MissionStatus";
 import { ResponseRating } from "../../../models/ResponseRating";
+import type { DeploymentRecoveryRequest } from "../../../models/TeamDeployment";
 import ApiResponse from "../../ApiResponse";
 import PaginatedResponse from "../../PaginatedResponse";
 import ApiEndpoint from "../ApiEndpoint";
@@ -32,6 +33,16 @@ export default class EmergencyEndpoint extends ApiEndpoint {
    * */
   public async getEmergency(id: string): Promise<ApiResponse<Emergency>> {
     return await this.getRequest<Emergency>(`/${id}`);
+  }
+
+  /**
+   * Gets the server-authorized Discord coordination audience. Trusted bot access only.
+   * Re-fetch on alert or team invalidations before reconciling membership.
+   *
+   * @param id - The emergency id
+   */
+  public async getCoordinationRecipients(id: string): Promise<ApiResponse<string[]>> {
+    return await this.getRequest<string[]>(`/${id}/coordinationRecipients`);
   }
 
   /**
@@ -63,9 +74,14 @@ export default class EmergencyEndpoint extends ApiEndpoint {
    * @param id - The id of the emergency to cancel
    * @param reason - The reason the emergency was canceled
    * */
-  public async cancelEmergencyWithReason(id: string, reason: CancellationReason): Promise<ApiResponse> {
+  public async cancelEmergencyWithReason(
+    id: string,
+    reason: CancellationReason,
+    recovery?: DeploymentRecoveryRequest[],
+  ): Promise<ApiResponse> {
     return await this.postRequest(`/${id}/cancelWithReason`, {
       reason: reason,
+      recovery,
     });
   }
 
