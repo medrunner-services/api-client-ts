@@ -219,11 +219,72 @@
             },
             "teamName": {
               "type": "string"
+            },
+            "deployment": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "emergencyId": {
+                  "type": "string"
+                },
+                "missionName": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "integer"
+                },
+                "phase": {
+                  "type": "integer"
+                },
+                "assignedAt": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "embarkedAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time"
+                },
+                "returningAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time"
+                },
+                "arrivedAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "id",
+                "emergencyId",
+                "missionName",
+                "role",
+                "phase",
+                "assignedAt",
+                "embarkedAt",
+                "returningAt",
+                "arrivedAt"
+              ],
+              "default": null
             }
           },
           "required": [
             "id",
-            "teamName"
+            "teamName",
+            "deployment"
           ]
         }
       },
@@ -584,6 +645,14 @@
           "string",
           "null"
         ]
+      },
+      "statusChangedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date-time",
+        "default": null
       }
     },
     "required": [
@@ -599,6 +668,7 @@
       "discordVoiceChannelId",
       "order",
       "currentDeployment",
+      "statusChangedAt",
       "teamName"
     ]
   },

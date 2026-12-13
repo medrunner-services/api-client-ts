@@ -25,3 +25,6 @@ export enum RecoveryChoice {
 export type TeamDeployment = WireComponents["schemas"]["TeamDeployment"];
 export type DeploymentRecoveryRequest = WireComponents["schemas"]["DeploymentRecoveryRequest"];
 export type DeploymentRequest = WireComponents["schemas"]["DeploymentRequest"];
+
+export type TeamParticipation = WireComponents["schemas"]["TeamParticipation"];
+export type ParticipationMember = WireComponents["schemas"]["ParticipationMember"];

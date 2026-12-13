@@ -59,6 +59,18 @@ export interface Emergency {
   respondingTeams: {
     id: string;
     teamName: string;
+    deployment: {
+      id: string;
+      emergencyId: string;
+      missionName: string;
+      role: number;
+      phase: number;
+      assignedAt: string;
+      embarkedAt: string | null;
+      returningAt: string | null;
+      arrivedAt: string | null;
+      [k: string]: unknown;
+    } | null;
     [k: string]: unknown;
   }[];
   acceptedOn: string | null;
@@ -148,6 +160,7 @@ export interface Team {
     [k: string]: unknown;
   } | null;
   teamName: string | null;
+  statusChangedAt: string | null;
   [k: string]: unknown;
 }
 export interface Staff {
