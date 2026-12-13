@@ -239,6 +239,7 @@
     "discordVoiceChannelId": null,
     "order": 0,
     "currentDeployment": null,
-    "teamName": "Medical 1"
+    "teamName": "Medical 1",
+    "statusChangedAt": null
   }
 }

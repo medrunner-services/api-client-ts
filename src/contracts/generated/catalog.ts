@@ -1304,15 +1304,42 @@ export const routes = [
     },
     "request": null,
     "requestRequired": false
+  },
+  {
+    "path": "/Emergency/{emergencyId}/participation/{teamId}",
+    "method": "GET",
+    "responses": {
+      "200": "contract109"
+    },
+    "request": null,
+    "requestRequired": false
+  },
+  {
+    "path": "/Emergency/{emergencyId}/participation/{teamId}/{deploymentId}/{staffId}/{membershipId}",
+    "method": "DELETE",
+    "responses": {
+      "204": null
+    },
+    "request": null,
+    "requestRequired": false
+  },
+  {
+    "path": "/Emergency/{emergencyId}/participation/{teamId}/{deploymentId}/{staffId}/{membershipId}/reinstate",
+    "method": "POST",
+    "responses": {
+      "204": null
+    },
+    "request": null,
+    "requestRequired": false
   }
 ] as const;
 export const eventValidators = {
-  "Emergency": "contract109",
-  "Team": "contract110",
-  "Staff": "contract111",
-  "Client": "contract112",
-  "ChatMessage": "contract113",
-  "AuditLog": "contract114",
-  "FannedContent": "contract115",
-  "Deployment": "contract116"
+  "Emergency": "contract110",
+  "Team": "contract111",
+  "Staff": "contract112",
+  "Client": "contract113",
+  "ChatMessage": "contract114",
+  "AuditLog": "contract115",
+  "FannedContent": "contract116",
+  "Deployment": "contract117"
 } as const;
