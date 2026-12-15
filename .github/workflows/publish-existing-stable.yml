@@ -1,0 +1,67 @@
+name: Publish existing stable package
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Existing stable release version without the v prefix
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: publish-existing-stable-${{ inputs.version }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: v${{ inputs.version }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify stable release and successful source checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          python3 - <<'PYTHON'
+          import json, os, re, subprocess
+          version = os.environ['VERSION']
+          assert re.fullmatch(r'(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)', version), 'Use a stable semantic version'
+          tag = 'v' + version
+          repo = os.environ['GITHUB_REPOSITORY']
+          def api(path):
+              return json.loads(subprocess.check_output(['gh', 'api', path], text=True))
+          release = api(f'repos/{repo}/releases/tags/{tag}')
+          assert not release['draft'] and not release['prerelease'], 'Release must be published and stable'
+          sha = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          subprocess.run(['git', 'merge-base', '--is-ancestor', sha, 'origin/release/stable'], check=True)
+          checks = api(f'repos/{repo}/commits/{sha}/check-runs?per_page=100')['check_runs']
+          assert any(c['name'] == 'test / . @ Node 24.x' and c['conclusion'] == 'success' for c in checks), 'Source tag needs successful package validation'
+          print(f'Validated existing stable release {tag} at {sha}')
+          PYTHON
+
+  publish:
+    needs: verify
+    uses: medrunner-services/ci/.github/workflows/wf-publish-node.yml@ba7376798b2041f9916e9b26ea1eb781b3b3414e # v1.5.1
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+    secrets:
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+    with:
+      environment-name: publish-npm
+      registry-url: https://registry.npmjs.org
+      package-manager: pnpm
+      private-packages: false
+      version: ${{ inputs.version }}
+      release-tag: v${{ inputs.version }}
+      channel: stable
