@@ -1,6 +1,12 @@
 name: CI and publication
 
 on:
+  workflow_dispatch:
+    inputs:
+      publish-version:
+        description: Existing stable version to recover (empty runs checks only)
+        type: string
+        default: ""
   push:
     branches: [main, release/stable, release/rc, 'release/*.x', ci]
   pull_request:
@@ -13,6 +19,41 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  verify-existing:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish-version != '' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: v${{ inputs.publish-version }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify stable release and successful source checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.publish-version }}
+        run: |
+          python3 - <<'PYTHON'
+          import json, os, re, subprocess
+          version = os.environ['VERSION']
+          assert re.fullmatch(r'(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)', version), 'Use a stable semantic version'
+          tag = 'v' + version
+          repo = os.environ['GITHUB_REPOSITORY']
+          def api(path):
+              return json.loads(subprocess.check_output(['gh', 'api', path], text=True))
+          release = api(f'repos/{repo}/releases/tags/{tag}')
+          assert not release['draft'] and not release['prerelease'], 'Release must be published and stable'
+          sha = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          subprocess.run(['git', 'merge-base', '--is-ancestor', sha, 'origin/release/stable'], check=True)
+          checks = api(f'repos/{repo}/commits/{sha}/check-runs?per_page=100')['check_runs']
+          assert any(c['name'] == 'test / . @ Node 24.x' and c['conclusion'] == 'success' for c in checks), 'Source tag needs successful package validation'
+          print(f'Validated existing stable release {tag} at {sha}')
+          PYTHON
+
+
   test:
     uses: medrunner-services/ci/.github/workflows/wf-test-node.yml@ba7376798b2041f9916e9b26ea1eb781b3b3414e # v1.5.1
     permissions:
@@ -45,8 +86,8 @@ jobs:
       backpropagation-auto-merge: true
 
   publish:
-    if: ${{ github.event_name == 'push' && needs.release.outputs.release-published == 'true' }}
-    needs: release
+    if: ${{ always() && !cancelled() && needs.test.result == 'success' && ((github.event_name == 'push' && needs.release.outputs.release-published == 'true') || (github.event_name == 'workflow_dispatch' && needs.verify-existing.result == 'success')) }}
+    needs: [test, release, verify-existing]
     uses: medrunner-services/ci/.github/workflows/wf-publish-node.yml@ba7376798b2041f9916e9b26ea1eb781b3b3414e # v1.5.1
     permissions:
       contents: read
@@ -59,6 +100,6 @@ jobs:
       registry-url: https://registry.npmjs.org
       package-manager: pnpm
       private-packages: false
-      version: ${{ needs.release.outputs.new-version }}
-      release-tag: ${{ needs.release.outputs.new-tag }}
-      channel: ${{ needs.release.outputs.new-channel }}
+      version: ${{ needs.release.outputs.new-version || inputs.publish-version }}
+      release-tag: ${{ needs.release.outputs.new-tag || format('v{0}', inputs.publish-version) }}
+      channel: ${{ needs.release.outputs.new-channel || 'stable' }}
