@@ -1,8 +1,4 @@
-import TeamMember from "./TeamMember";
-
-export default interface Team {
-  staff: TeamMember[];
-  dispatchers: TeamMember[];
-  allMembers: TeamMember[];
-  maxMembers: number;
-}
+import type { WireComponents } from "../contracts/ApiContract";
+/** The responders assigned to an emergency. */
+type Team = WireComponents["schemas"]["Responders"];
+export default Team;

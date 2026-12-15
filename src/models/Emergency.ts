@@ -1,68 +1,21 @@
-import { CancellationReason } from "./CancellationReason";
-import { MissionStatus } from "./MissionStatus";
-import { ResponseRating } from "./ResponseRating";
-import Team from "./Team";
-import { ThreatLevel } from "./ThreatLevel";
-import WritableDbItem from "./WritableDbItem";
+import type { WireComponents } from "../contracts/ApiContract";
+type Emergency = WireComponents["schemas"]["Emergency"];
+export default Emergency;
 
-export default interface Emergency extends WritableDbItem {
-  system: string;
-  subsystem: string;
-  tertiaryLocation?: string;
-  threatLevel: ThreatLevel;
-  clientRsiHandle: string;
-  clientDiscordId?: string;
-  clientId?: string;
-  subscriptionTier: string;
-  status: MissionStatus;
-  alertMessage?: MessageCache;
-  clientMessage?: MessageCache;
-  coordinationThread?: MessageCache;
-  afterActionReportMessage?: MessageCache;
-  respondingTeam: Team;
-  respondingTeams: RespondingTeam[];
-  creationTimestamp: number;
-  acceptedTimestamp?: number;
-  completionTimestamp?: number;
-  rating: ResponseRating;
-  ratingRemarks?: string;
-  test: boolean;
-  cancellationReason: CancellationReason;
-  refusalReason?: string;
-  origin: Origin;
-  clientData?: ClientData;
-  isComplete: boolean;
-  missionName?: string;
-  afterActionReport?: AfterActionReport;
-  submissionSource: SubmissionSource;
-}
+/** A cached Discord message reference. */
+export type DiscordMessage = WireComponents["schemas"]["MessageCache"];
 
-export interface MessageCache {
-  id: string;
-  channelId: string;
-}
+export type ClientData = WireComponents["schemas"]["ClientData"];
 
-export interface ClientData {
-  rsiHandle: string;
-  rsiProfileLink: string;
-  gotClientData: boolean;
-  redactedOrgOnProfile: boolean;
-  reported: boolean;
-}
+export type AfterActionReport = WireComponents["schemas"]["AfterActionReport"];
 
-export interface AfterActionReport {
-  remarks?: string;
-  submitterStaffId: string;
-  servicesProvided: MissionServices;
-  suspectedTrap: boolean;
-  hasBeenEdited: boolean;
-  submittedOn: number;
-  editHistory: AfterActionReportEdit[];
-}
+export type AfterActionReportEdit = WireComponents["schemas"]["AfterActionReportEditRecord"];
 
-export interface AfterActionReportEdit {
-  editorStaffId: string;
-  editTime: number;
+export type AfterActionResource = WireComponents["schemas"]["AfterActionReportResource"];
+
+export enum AfterActionResourceType {
+  UNKNOWN = 0,
+  VIDEO = 1,
 }
 
 export enum MissionServices {
@@ -87,7 +40,4 @@ export enum SubmissionSource {
   BOT,
 }
 
-export interface RespondingTeam {
-  id: string;
-  teamName: string;
-}
+export type RespondingTeam = WireComponents["schemas"]["RespondingTeam"];
