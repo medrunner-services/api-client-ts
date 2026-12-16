@@ -125,6 +125,8 @@ export default class EmergencyEndpoint extends ApiEndpoint {
     ascending?: boolean,
     limit?: number,
     paginationToken?: string,
+    hasAar?: boolean,
+    hasFeedback?: boolean,
   ): Promise<ApiResponse<PaginatedResponse<Emergency>>> {
     return await this.getRequest<PaginatedResponse<Emergency>>("/client", {
       status: status ?? undefined,
@@ -133,6 +135,8 @@ export default class EmergencyEndpoint extends ApiEndpoint {
       ascending,
       limit,
       paginationToken,
+      hasAar,
+      hasFeedback,
     });
   }
 }
