@@ -20066,6 +20066,8 @@ export interface paths {
                     ascending?: boolean;
                     limit?: number | string;
                     paginationToken?: string;
+                    hasAar?: boolean;
+                    hasFeedback?: boolean;
                 };
                 header?: never;
                 path?: never;
@@ -20313,6 +20315,8 @@ export interface paths {
                     ascending?: boolean;
                     limit?: number | string;
                     paginationToken?: string;
+                    hasAar?: boolean;
+                    hasFeedback?: boolean;
                 };
                 header?: never;
                 path?: never;

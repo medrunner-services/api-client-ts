@@ -60582,6 +60582,20 @@
               "type": "string",
               "format": "byte"
             }
+          },
+          {
+            "name": "hasAar",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "hasFeedback",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -61365,6 +61379,20 @@
               "minLength": 1,
               "type": "string",
               "format": "byte"
+            }
+          },
+          {
+            "name": "hasAar",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "hasFeedback",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
             }
           }
         ],
