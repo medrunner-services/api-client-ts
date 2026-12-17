@@ -159,8 +159,8 @@ export interface Team {
     arrivedAt: string | null;
     [k: string]: unknown;
   } | null;
-  teamName: string | null;
   statusChangedAt: string | null;
+  teamName: string | null;
   [k: string]: unknown;
 }
 export interface Staff {
@@ -172,18 +172,30 @@ export interface Staff {
   rank: number;
   staffStats: {
     missions: Missions;
-    missionSuccessRate: number;
+    /**
+     * Success fraction from 0 to 1: success / (success + failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts.
+     */
+    missionSuccessRate: number | null;
     dispatchedMissions: DispatchedMissions;
-    dispatchSuccessRate: number;
+    /**
+     * Success fraction from 0 to 1: success / (success + failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts.
+     */
+    dispatchSuccessRate: number | null;
     classStats: ClassStats;
     level: number;
     [k: string]: unknown;
   };
   practiceStaffStats: {
     missions: Missions;
-    missionSuccessRate: number;
+    /**
+     * Success fraction from 0 to 1: success / (success + failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts.
+     */
+    missionSuccessRate: number | null;
     dispatchedMissions: DispatchedMissions;
-    dispatchSuccessRate: number;
+    /**
+     * Success fraction from 0 to 1: success / (success + failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts.
+     */
+    dispatchSuccessRate: number | null;
     classStats: ClassStats;
     level: number;
     [k: string]: unknown;

@@ -3440,7 +3440,7 @@ function validate150(data, { instancePath = "", parentData, parentDataProperty, 
   return errors === 0;
 }
 validate150.evaluated = { "dynamicProps": false, "dynamicItems": false };
-var schema76 = { "required": ["missions", "missionSuccessRate", "dispatchedMissions", "dispatchSuccessRate", "classStats", "level"], "type": "object", "properties": { "missions": { "$ref": "#/components/schemas/EmergencyStats" }, "missionSuccessRate": { "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$", "type": ["number", "string"], "format": "double" }, "dispatchedMissions": { "$ref": "#/components/schemas/EmergencyStats" }, "dispatchSuccessRate": { "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$", "type": ["number", "string"], "format": "double" }, "classStats": { "$ref": "#/components/schemas/ClassStats" }, "level": { "$ref": "#/components/schemas/Level" } } };
+var schema76 = { "required": ["missions", "missionSuccessRate", "dispatchedMissions", "dispatchSuccessRate", "classStats", "level"], "type": "object", "properties": { "missions": { "$ref": "#/components/schemas/EmergencyStats" }, "missionSuccessRate": { "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$", "type": ["null", "number", "string"], "format": "double", "description": "Success fraction from 0 to 1: success / (success + failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts." }, "dispatchedMissions": { "$ref": "#/components/schemas/EmergencyStats" }, "dispatchSuccessRate": { "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$", "type": ["null", "number", "string"], "format": "double", "description": "Success fraction from 0 to 1: success / (success + failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts." }, "classStats": { "$ref": "#/components/schemas/ClassStats" }, "level": { "$ref": "#/components/schemas/Level" } } };
 var schema77 = { "required": ["success", "failed", "noContact", "refused", "aborted", "serverError", "canceled"], "type": "object", "properties": { "success": { "pattern": "^-?(?:0|[1-9]\\d*)$", "type": ["integer", "string"], "format": "int32" }, "failed": { "pattern": "^-?(?:0|[1-9]\\d*)$", "type": ["integer", "string"], "format": "int32" }, "noContact": { "pattern": "^-?(?:0|[1-9]\\d*)$", "type": ["integer", "string"], "format": "int32" }, "refused": { "pattern": "^-?(?:0|[1-9]\\d*)$", "type": ["integer", "string"], "format": "int32" }, "aborted": { "pattern": "^-?(?:0|[1-9]\\d*)$", "type": ["integer", "string"], "format": "int32" }, "serverError": { "pattern": "^-?(?:0|[1-9]\\d*)$", "type": ["integer", "string"], "format": "int32" }, "canceled": { "pattern": "^-?(?:0|[1-9]\\d*)$", "type": ["integer", "string"], "format": "int32" } } };
 function validate153(data, { instancePath = "", parentData, parentDataProperty, rootData = data, dynamicAnchors = {} } = {}) {
   let vErrors = null;
@@ -3996,8 +3996,8 @@ function validate152(data, { instancePath = "", parentData, parentDataProperty, 
           if (data.missionSuccessRate !== void 0) {
             let data1 = data.missionSuccessRate;
             const _errs2 = errors;
-            if (!(typeof data1 == "number") && typeof data1 !== "string") {
-              validate152.errors = [{ instancePath: instancePath + "/missionSuccessRate", schemaPath: "#/properties/missionSuccessRate/type", keyword: "type", params: { type: schema76.properties.missionSuccessRate.type }, message: "must be number,string" }];
+            if (data1 !== null && !(typeof data1 == "number") && typeof data1 !== "string") {
+              validate152.errors = [{ instancePath: instancePath + "/missionSuccessRate", schemaPath: "#/properties/missionSuccessRate/type", keyword: "type", params: { type: schema76.properties.missionSuccessRate.type }, message: "must be null,number,string" }];
               return false;
             }
             if (errors === _errs2) {
@@ -4035,8 +4035,8 @@ function validate152(data, { instancePath = "", parentData, parentDataProperty, 
               if (data.dispatchSuccessRate !== void 0) {
                 let data3 = data.dispatchSuccessRate;
                 const _errs5 = errors;
-                if (!(typeof data3 == "number") && typeof data3 !== "string") {
-                  validate152.errors = [{ instancePath: instancePath + "/dispatchSuccessRate", schemaPath: "#/properties/dispatchSuccessRate/type", keyword: "type", params: { type: schema76.properties.dispatchSuccessRate.type }, message: "must be number,string" }];
+                if (data3 !== null && !(typeof data3 == "number") && typeof data3 !== "string") {
+                  validate152.errors = [{ instancePath: instancePath + "/dispatchSuccessRate", schemaPath: "#/properties/dispatchSuccessRate/type", keyword: "type", params: { type: schema76.properties.dispatchSuccessRate.type }, message: "must be null,number,string" }];
                   return false;
                 }
                 if (errors === _errs5) {
@@ -14031,7 +14031,7 @@ function validate470(data, { instancePath = "", parentData, parentDataProperty, 
 }
 validate470.evaluated = { "props": { "locationId": true, "clientRsiHandle": true }, "dynamicProps": false, "dynamicItems": false };
 var contract65 = validate473;
-var schema221 = { "required": ["totalEmergencies", "emergencySuccessRate", "joinDate", "personType", "hasCitizenCon2954Promo"], "type": "object", "properties": { "totalEmergencies": { "pattern": "^-?(?:0|[1-9]\\d*)$", "type": ["integer", "string"], "format": "int32" }, "emergencySuccessRate": { "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$", "type": ["number", "string"], "format": "double" }, "joinDate": { "type": "string", "format": "date-time" }, "personType": { "$ref": "#/components/schemas/PersonType" }, "hasCitizenCon2954Promo": { "type": "boolean" } } };
+var schema221 = { "required": ["totalEmergencies", "emergencySuccessRate", "joinDate", "personType", "hasCitizenCon2954Promo"], "type": "object", "properties": { "totalEmergencies": { "pattern": "^-?(?:0|[1-9]\\d*)$", "type": ["integer", "string"], "format": "int32" }, "emergencySuccessRate": { "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$", "type": ["null", "number", "string"], "format": "double", "description": "Success fraction from 0 to 1: success / (success + failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts." }, "joinDate": { "type": "string", "format": "date-time" }, "personType": { "$ref": "#/components/schemas/PersonType" }, "hasCitizenCon2954Promo": { "type": "boolean" } } };
 function validate474(data, { instancePath = "", parentData, parentDataProperty, rootData = data, dynamicAnchors = {} } = {}) {
   let vErrors = null;
   let errors = 0;
@@ -14080,8 +14080,8 @@ function validate474(data, { instancePath = "", parentData, parentDataProperty, 
           if (data.emergencySuccessRate !== void 0) {
             let data1 = data.emergencySuccessRate;
             const _errs3 = errors;
-            if (!(typeof data1 == "number") && typeof data1 !== "string") {
-              validate474.errors = [{ instancePath: instancePath + "/emergencySuccessRate", schemaPath: "#/properties/emergencySuccessRate/type", keyword: "type", params: { type: schema221.properties.emergencySuccessRate.type }, message: "must be number,string" }];
+            if (data1 !== null && !(typeof data1 == "number") && typeof data1 !== "string") {
+              validate474.errors = [{ instancePath: instancePath + "/emergencySuccessRate", schemaPath: "#/properties/emergencySuccessRate/type", keyword: "type", params: { type: schema221.properties.emergencySuccessRate.type }, message: "must be null,number,string" }];
               return false;
             }
             if (errors === _errs3) {
@@ -15673,8 +15673,8 @@ function validate532(data, { instancePath = "", parentData, parentDataProperty, 
 }
 validate532.evaluated = { "props": { "staffId": true, "class": true }, "dynamicProps": false, "dynamicItems": false };
 var contract78 = validate536;
-var schema249 = { "required": ["stats", "aggregatedSuccessRate"], "type": "object", "properties": { "stats": { "type": "array", "items": { "$ref": "#/components/schemas/ResponderDetails" } }, "aggregatedSuccessRate": { "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$", "type": ["number", "string"], "format": "double" } } };
-var schema250 = { "required": ["id", "level", "missionSuccessRate", "dispatchSuccessRate"], "type": "object", "properties": { "id": { "type": "string" }, "level": { "$ref": "#/components/schemas/Level" }, "missionSuccessRate": { "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$", "type": ["number", "string"], "format": "double" }, "dispatchSuccessRate": { "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$", "type": ["number", "string"], "format": "double" } } };
+var schema249 = { "required": ["stats", "aggregatedSuccessRate"], "type": "object", "properties": { "stats": { "type": "array", "items": { "$ref": "#/components/schemas/ResponderDetails" } }, "aggregatedSuccessRate": { "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$", "type": ["null", "number", "string"], "format": "double", "description": "Success fraction from 0 to 1: success / (success + failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts." } } };
+var schema250 = { "required": ["id", "level", "missionSuccessRate", "dispatchSuccessRate"], "type": "object", "properties": { "id": { "type": "string" }, "level": { "$ref": "#/components/schemas/Level" }, "missionSuccessRate": { "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$", "type": ["null", "number", "string"], "format": "double", "description": "Success fraction from 0 to 1: success / (success + failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts." }, "dispatchSuccessRate": { "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$", "type": ["null", "number", "string"], "format": "double", "description": "Success fraction from 0 to 1: success / (success + failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts." } } };
 function validate538(data, { instancePath = "", parentData, parentDataProperty, rootData = data, dynamicAnchors = {} } = {}) {
   let vErrors = null;
   let errors = 0;
@@ -15717,8 +15717,8 @@ function validate538(data, { instancePath = "", parentData, parentDataProperty, 
             if (data.missionSuccessRate !== void 0) {
               let data2 = data.missionSuccessRate;
               const _errs4 = errors;
-              if (!(typeof data2 == "number") && typeof data2 !== "string") {
-                validate538.errors = [{ instancePath: instancePath + "/missionSuccessRate", schemaPath: "#/properties/missionSuccessRate/type", keyword: "type", params: { type: schema250.properties.missionSuccessRate.type }, message: "must be number,string" }];
+              if (data2 !== null && !(typeof data2 == "number") && typeof data2 !== "string") {
+                validate538.errors = [{ instancePath: instancePath + "/missionSuccessRate", schemaPath: "#/properties/missionSuccessRate/type", keyword: "type", params: { type: schema250.properties.missionSuccessRate.type }, message: "must be null,number,string" }];
                 return false;
               }
               if (errors === _errs4) {
@@ -15745,8 +15745,8 @@ function validate538(data, { instancePath = "", parentData, parentDataProperty, 
               if (data.dispatchSuccessRate !== void 0) {
                 let data3 = data.dispatchSuccessRate;
                 const _errs6 = errors;
-                if (!(typeof data3 == "number") && typeof data3 !== "string") {
-                  validate538.errors = [{ instancePath: instancePath + "/dispatchSuccessRate", schemaPath: "#/properties/dispatchSuccessRate/type", keyword: "type", params: { type: schema250.properties.dispatchSuccessRate.type }, message: "must be number,string" }];
+                if (data3 !== null && !(typeof data3 == "number") && typeof data3 !== "string") {
+                  validate538.errors = [{ instancePath: instancePath + "/dispatchSuccessRate", schemaPath: "#/properties/dispatchSuccessRate/type", keyword: "type", params: { type: schema250.properties.dispatchSuccessRate.type }, message: "must be null,number,string" }];
                   return false;
                 }
                 if (errors === _errs6) {
@@ -15830,8 +15830,8 @@ function validate537(data, { instancePath = "", parentData, parentDataProperty, 
           if (data.aggregatedSuccessRate !== void 0) {
             let data2 = data.aggregatedSuccessRate;
             const _errs4 = errors;
-            if (!(typeof data2 == "number") && typeof data2 !== "string") {
-              validate537.errors = [{ instancePath: instancePath + "/aggregatedSuccessRate", schemaPath: "#/properties/aggregatedSuccessRate/type", keyword: "type", params: { type: schema249.properties.aggregatedSuccessRate.type }, message: "must be number,string" }];
+            if (data2 !== null && !(typeof data2 == "number") && typeof data2 !== "string") {
+              validate537.errors = [{ instancePath: instancePath + "/aggregatedSuccessRate", schemaPath: "#/properties/aggregatedSuccessRate/type", keyword: "type", params: { type: schema249.properties.aggregatedSuccessRate.type }, message: "must be null,number,string" }];
               return false;
             }
             if (errors === _errs4) {
@@ -22434,7 +22434,7 @@ function validate679(data, { instancePath = "", parentData, parentDataProperty, 
 }
 validate679.evaluated = { "props": { "id": true, "created": true, "updated": true, "system": true, "locationTreeNames": true, "locationId": true, "threatLevel": true, "clientRsiHandle": true, "clientDiscordId": true, "clientId": true, "status": true, "cancellationReason": true, "refusalReason": true, "alertMessage": true, "clientMessage": true, "coordinationThread": true, "afterActionReportMessage": true, "respondingTeam": true, "respondingTeams": true, "acceptedOn": true, "completedOn": true, "rating": true, "ratingRemarks": true, "origin": true, "clientData": true, "missionName": true, "isComplete": true, "afterActionReport": true }, "dynamicProps": false, "dynamicItems": false };
 var contract111 = validate683;
-var schema324 = { "type": "object", "properties": { "id": { "type": "string" }, "created": { "type": "string", "format": "date-time" }, "updated": { "type": "string", "format": "date-time" }, "emergency": { "type": ["object", "null"], "properties": { "id": { "type": "string" }, "missionName": { "type": "string" } }, "required": ["id", "missionName"] }, "members": { "type": "array", "items": { "type": "object", "properties": { "discordId": { "type": "string" }, "id": { "type": "string" }, "rsiHandle": { "type": "string" }, "class": { "type": "integer" }, "joinTime": { "type": "string", "format": "date-time" } }, "required": ["discordId", "id", "rsiHandle", "class", "joinTime"] } }, "waitList": { "type": "array", "items": { "type": "object", "properties": { "userId": { "type": "string" }, "rsiHandle": { "type": "string" }, "joinTime": { "type": "string", "format": "date-time" } }, "required": ["userId", "rsiHandle", "joinTime"] } }, "status": { "type": "integer" }, "unit": { "type": "string" }, "teamId": { "type": "integer" }, "discordVoiceChannelId": { "type": ["string", "null"] }, "order": { "type": "integer" }, "currentDeployment": { "type": ["object", "null"], "properties": { "id": { "type": "string" }, "emergencyId": { "type": "string" }, "missionName": { "type": "string" }, "role": { "type": "integer" }, "phase": { "type": "integer" }, "assignedAt": { "type": "string", "format": "date-time" }, "embarkedAt": { "type": ["string", "null"], "format": "date-time" }, "returningAt": { "type": ["string", "null"], "format": "date-time" }, "arrivedAt": { "type": ["string", "null"], "format": "date-time" } }, "required": ["id", "emergencyId", "missionName", "role", "phase", "assignedAt", "embarkedAt", "returningAt", "arrivedAt"], "default": null }, "teamName": { "type": ["string", "null"] }, "statusChangedAt": { "type": ["string", "null"], "format": "date-time", "default": null } }, "required": ["id", "created", "updated", "emergency", "members", "waitList", "status", "unit", "teamId", "discordVoiceChannelId", "order", "currentDeployment", "statusChangedAt", "teamName"], "$id": "https://contracts.medrunner.invalid/contract111" };
+var schema324 = { "type": "object", "properties": { "id": { "type": "string" }, "created": { "type": "string", "format": "date-time" }, "updated": { "type": "string", "format": "date-time" }, "emergency": { "type": ["object", "null"], "properties": { "id": { "type": "string" }, "missionName": { "type": "string" } }, "required": ["id", "missionName"] }, "members": { "type": "array", "items": { "type": "object", "properties": { "discordId": { "type": "string" }, "id": { "type": "string" }, "rsiHandle": { "type": "string" }, "class": { "type": "integer" }, "joinTime": { "type": "string", "format": "date-time" } }, "required": ["discordId", "id", "rsiHandle", "class", "joinTime"] } }, "waitList": { "type": "array", "items": { "type": "object", "properties": { "userId": { "type": "string" }, "rsiHandle": { "type": "string" }, "joinTime": { "type": "string", "format": "date-time" } }, "required": ["userId", "rsiHandle", "joinTime"] } }, "status": { "type": "integer" }, "unit": { "type": "string" }, "teamId": { "type": "integer" }, "discordVoiceChannelId": { "type": ["string", "null"] }, "order": { "type": "integer" }, "currentDeployment": { "type": ["object", "null"], "properties": { "id": { "type": "string" }, "emergencyId": { "type": "string" }, "missionName": { "type": "string" }, "role": { "type": "integer" }, "phase": { "type": "integer" }, "assignedAt": { "type": "string", "format": "date-time" }, "embarkedAt": { "type": ["string", "null"], "format": "date-time" }, "returningAt": { "type": ["string", "null"], "format": "date-time" }, "arrivedAt": { "type": ["string", "null"], "format": "date-time" } }, "required": ["id", "emergencyId", "missionName", "role", "phase", "assignedAt", "embarkedAt", "returningAt", "arrivedAt"], "default": null }, "statusChangedAt": { "type": ["string", "null"], "format": "date-time", "default": null }, "teamName": { "type": ["string", "null"] } }, "required": ["id", "created", "updated", "emergency", "members", "waitList", "status", "unit", "teamId", "discordVoiceChannelId", "order", "currentDeployment", "statusChangedAt", "teamName"], "$id": "https://contracts.medrunner.invalid/contract111" };
 function validate683(data, { instancePath = "", parentData, parentDataProperty, rootData = data, dynamicAnchors = {} } = {}) {
   ;
   let vErrors = null;
@@ -22983,34 +22983,34 @@ function validate683(data, { instancePath = "", parentData, parentDataProperty, 
                                 var valid1 = true;
                               }
                               if (valid1) {
-                                if (data.teamName !== void 0) {
-                                  let data33 = data.teamName;
+                                if (data.statusChangedAt !== void 0) {
+                                  let data33 = data.statusChangedAt;
                                   const _errs67 = errors;
                                   if (typeof data33 !== "string" && data33 !== null) {
-                                    validate683.errors = [{ instancePath: instancePath + "/teamName", schemaPath: "#/properties/teamName/type", keyword: "type", params: { type: schema324.properties.teamName.type }, message: "must be string,null" }];
+                                    validate683.errors = [{ instancePath: instancePath + "/statusChangedAt", schemaPath: "#/properties/statusChangedAt/type", keyword: "type", params: { type: schema324.properties.statusChangedAt.type }, message: "must be string,null" }];
                                     return false;
+                                  }
+                                  if (errors === _errs67) {
+                                    if (errors === _errs67) {
+                                      if (typeof data33 === "string") {
+                                        if (!formats2.validate(data33)) {
+                                          validate683.errors = [{ instancePath: instancePath + "/statusChangedAt", schemaPath: "#/properties/statusChangedAt/format", keyword: "format", params: { format: "date-time" }, message: 'must match format "date-time"' }];
+                                          return false;
+                                        }
+                                      }
+                                    }
                                   }
                                   var valid1 = _errs67 === errors;
                                 } else {
                                   var valid1 = true;
                                 }
                                 if (valid1) {
-                                  if (data.statusChangedAt !== void 0) {
-                                    let data34 = data.statusChangedAt;
+                                  if (data.teamName !== void 0) {
+                                    let data34 = data.teamName;
                                     const _errs69 = errors;
                                     if (typeof data34 !== "string" && data34 !== null) {
-                                      validate683.errors = [{ instancePath: instancePath + "/statusChangedAt", schemaPath: "#/properties/statusChangedAt/type", keyword: "type", params: { type: schema324.properties.statusChangedAt.type }, message: "must be string,null" }];
+                                      validate683.errors = [{ instancePath: instancePath + "/teamName", schemaPath: "#/properties/teamName/type", keyword: "type", params: { type: schema324.properties.teamName.type }, message: "must be string,null" }];
                                       return false;
-                                    }
-                                    if (errors === _errs69) {
-                                      if (errors === _errs69) {
-                                        if (typeof data34 === "string") {
-                                          if (!formats2.validate(data34)) {
-                                            validate683.errors = [{ instancePath: instancePath + "/statusChangedAt", schemaPath: "#/properties/statusChangedAt/format", keyword: "format", params: { format: "date-time" }, message: 'must match format "date-time"' }];
-                                            return false;
-                                          }
-                                        }
-                                      }
                                     }
                                     var valid1 = _errs69 === errors;
                                   } else {
@@ -23038,9 +23038,9 @@ function validate683(data, { instancePath = "", parentData, parentDataProperty, 
   validate683.errors = vErrors;
   return errors === 0;
 }
-validate683.evaluated = { "props": { "id": true, "created": true, "updated": true, "emergency": true, "members": true, "waitList": true, "status": true, "unit": true, "teamId": true, "discordVoiceChannelId": true, "order": true, "currentDeployment": true, "teamName": true, "statusChangedAt": true }, "dynamicProps": false, "dynamicItems": false };
+validate683.evaluated = { "props": { "id": true, "created": true, "updated": true, "emergency": true, "members": true, "waitList": true, "status": true, "unit": true, "teamId": true, "discordVoiceChannelId": true, "order": true, "currentDeployment": true, "statusChangedAt": true, "teamName": true }, "dynamicProps": false, "dynamicItems": false };
 var contract112 = validate684;
-var schema325 = { "type": "object", "properties": { "certifications": { "type": "array", "items": { "type": "object", "properties": { "certificationType": { "type": "integer" }, "acquiredOn": { "type": "string", "format": "date-time" } }, "required": ["certificationType", "acquiredOn"] } }, "rank": { "type": "integer" }, "staffStats": { "type": "object", "properties": { "missions": { "type": "object", "properties": { "success": { "type": "integer" }, "failed": { "type": "integer" }, "noContact": { "type": "integer" }, "refused": { "type": "integer" }, "aborted": { "type": "integer" }, "serverError": { "type": "integer" }, "canceled": { "type": "integer" } }, "required": ["success", "failed", "noContact", "refused", "aborted", "serverError", "canceled"] }, "missionSuccessRate": { "type": "number" }, "dispatchedMissions": { "type": "object", "properties": { "success": { "type": "integer" }, "failed": { "type": "integer" }, "noContact": { "type": "integer" }, "refused": { "type": "integer" }, "aborted": { "type": "integer" }, "serverError": { "type": "integer" }, "canceled": { "type": "integer" } }, "required": ["success", "failed", "noContact", "refused", "aborted", "serverError", "canceled"] }, "dispatchSuccessRate": { "type": "number" }, "classStats": { "type": "object", "properties": { "medic": { "type": "integer" }, "security": { "type": "integer" }, "pilot": { "type": "integer" }, "lead": { "type": "integer" }, "qrf": { "type": "integer" }, "dispatch": { "type": "integer" }, "dispatchLead": { "type": "integer" }, "dispatchTrainee": { "type": "integer" }, "observer": { "type": "integer" } }, "required": ["medic", "security", "pilot", "lead", "qrf", "dispatch", "dispatchLead", "dispatchTrainee", "observer"] }, "level": { "type": "integer" } }, "required": ["missions", "missionSuccessRate", "dispatchedMissions", "dispatchSuccessRate", "classStats", "level"] }, "practiceStaffStats": { "type": "object", "properties": { "missions": { "$ref": "#/properties/staffStats/properties/missions" }, "missionSuccessRate": { "type": "number" }, "dispatchedMissions": { "$ref": "#/properties/staffStats/properties/dispatchedMissions" }, "dispatchSuccessRate": { "type": "number" }, "classStats": { "$ref": "#/properties/staffStats/properties/classStats" }, "level": { "type": "integer" } }, "required": ["missions", "missionSuccessRate", "dispatchedMissions", "dispatchSuccessRate", "classStats", "level"] }, "practiceClientStats": { "type": "object", "properties": { "missions": { "type": "object", "properties": { "success": { "type": "integer" }, "failed": { "type": "integer" }, "noContact": { "type": "integer" }, "refused": { "type": "integer" }, "aborted": { "type": "integer" }, "serverError": { "type": "integer" }, "canceled": { "type": "integer" } }, "required": ["success", "failed", "noContact", "refused", "aborted", "serverError", "canceled"] } }, "required": ["missions"] }, "joinedMissions": { "type": "array", "items": { "type": "object", "properties": { "id": { "type": "string" }, "joinTime": { "type": "string", "format": "date-time" } }, "required": ["id", "joinTime"] } }, "activeClass": { "type": "integer" }, "staffProfile": { "type": "object", "properties": { "preferredPronoun": { "type": "integer" } }, "required": ["preferredPronoun"] }, "lastSuspension": { "type": ["object", "null"], "properties": { "enacted": { "type": "string", "format": "date-time" }, "expiration": { "type": ["string", "null"], "format": "date-time" } }, "required": ["enacted", "expiration"] }, "activeTeam": { "type": ["string", "null"] }, "departmentRoles": { "type": "object", "properties": { "academy": { "type": "integer" }, "operations": { "type": "integer" }, "logistics": { "type": "integer" }, "hr": { "type": "integer" }, "moderation": { "type": "integer" }, "it": { "type": "integer" }, "media": { "type": "integer" }, "finance": { "type": "integer" }, "community": { "type": "integer" } }, "required": ["academy", "operations", "logistics", "hr", "moderation", "it", "media", "finance", "community"] }, "requestedTeam": { "type": ["string", "null"] }, "staffPortalPreferencesBlob": { "type": ["string", "null"] }, "terminationReason": { "type": ["string", "null"] }, "isDispatch": { "type": "boolean" }, "isSuspended": { "type": "boolean" }, "id": { "type": "string" }, "created": { "type": "string", "format": "date-time" }, "updated": { "type": "string", "format": "date-time" }, "discordId": { "type": "string" }, "rsiHandle": { "type": ["string", "null"] }, "hasCitizenId": { "type": "boolean" }, "roles": { "type": "integer" }, "personType": { "type": "integer" }, "active": { "type": "boolean" }, "deactivationReason": { "type": "integer" }, "clientStats": { "type": "object", "properties": { "missions": { "$ref": "#/properties/practiceClientStats/properties/missions" } }, "required": ["missions"] }, "clientPortalPreferencesBlob": { "type": ["string", "null"] }, "activeEmergency": { "type": ["string", "null"] }, "allowAnonymousAlert": { "type": "boolean" }, "initialJoinDate": { "type": ["string", "null"], "format": "date-time" } }, "required": ["certifications", "rank", "staffStats", "practiceStaffStats", "practiceClientStats", "joinedMissions", "activeClass", "staffProfile", "lastSuspension", "activeTeam", "departmentRoles", "requestedTeam", "staffPortalPreferencesBlob", "terminationReason", "isDispatch", "isSuspended", "id", "created", "updated", "discordId", "rsiHandle", "hasCitizenId", "roles", "personType", "active", "deactivationReason", "clientStats", "clientPortalPreferencesBlob", "activeEmergency", "allowAnonymousAlert", "initialJoinDate"], "$id": "https://contracts.medrunner.invalid/contract112" };
+var schema325 = { "type": "object", "properties": { "certifications": { "type": "array", "items": { "type": "object", "properties": { "certificationType": { "type": "integer" }, "acquiredOn": { "type": "string", "format": "date-time" } }, "required": ["certificationType", "acquiredOn"] } }, "rank": { "type": "integer" }, "staffStats": { "type": "object", "properties": { "missions": { "type": "object", "properties": { "success": { "type": "integer" }, "failed": { "type": "integer" }, "noContact": { "type": "integer" }, "refused": { "type": "integer" }, "aborted": { "type": "integer" }, "serverError": { "type": "integer" }, "canceled": { "type": "integer" } }, "required": ["success", "failed", "noContact", "refused", "aborted", "serverError", "canceled"] }, "missionSuccessRate": { "type": ["number", "null"], "description": "Success fraction from 0 to 1: success / (success + failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts." }, "dispatchedMissions": { "type": "object", "properties": { "success": { "type": "integer" }, "failed": { "type": "integer" }, "noContact": { "type": "integer" }, "refused": { "type": "integer" }, "aborted": { "type": "integer" }, "serverError": { "type": "integer" }, "canceled": { "type": "integer" } }, "required": ["success", "failed", "noContact", "refused", "aborted", "serverError", "canceled"] }, "dispatchSuccessRate": { "type": ["number", "null"], "description": "Success fraction from 0 to 1: success / (success + failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts." }, "classStats": { "type": "object", "properties": { "medic": { "type": "integer" }, "security": { "type": "integer" }, "pilot": { "type": "integer" }, "lead": { "type": "integer" }, "qrf": { "type": "integer" }, "dispatch": { "type": "integer" }, "dispatchLead": { "type": "integer" }, "dispatchTrainee": { "type": "integer" }, "observer": { "type": "integer" } }, "required": ["medic", "security", "pilot", "lead", "qrf", "dispatch", "dispatchLead", "dispatchTrainee", "observer"] }, "level": { "type": "integer" } }, "required": ["missions", "missionSuccessRate", "dispatchedMissions", "dispatchSuccessRate", "classStats", "level"] }, "practiceStaffStats": { "type": "object", "properties": { "missions": { "$ref": "#/properties/staffStats/properties/missions" }, "missionSuccessRate": { "type": ["number", "null"], "description": "Success fraction from 0 to 1: success / (success + failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts." }, "dispatchedMissions": { "$ref": "#/properties/staffStats/properties/dispatchedMissions" }, "dispatchSuccessRate": { "type": ["number", "null"], "description": "Success fraction from 0 to 1: success / (success + failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts." }, "classStats": { "$ref": "#/properties/staffStats/properties/classStats" }, "level": { "type": "integer" } }, "required": ["missions", "missionSuccessRate", "dispatchedMissions", "dispatchSuccessRate", "classStats", "level"] }, "practiceClientStats": { "type": "object", "properties": { "missions": { "type": "object", "properties": { "success": { "type": "integer" }, "failed": { "type": "integer" }, "noContact": { "type": "integer" }, "refused": { "type": "integer" }, "aborted": { "type": "integer" }, "serverError": { "type": "integer" }, "canceled": { "type": "integer" } }, "required": ["success", "failed", "noContact", "refused", "aborted", "serverError", "canceled"] } }, "required": ["missions"] }, "joinedMissions": { "type": "array", "items": { "type": "object", "properties": { "id": { "type": "string" }, "joinTime": { "type": "string", "format": "date-time" } }, "required": ["id", "joinTime"] } }, "activeClass": { "type": "integer" }, "staffProfile": { "type": "object", "properties": { "preferredPronoun": { "type": "integer" } }, "required": ["preferredPronoun"] }, "lastSuspension": { "type": ["object", "null"], "properties": { "enacted": { "type": "string", "format": "date-time" }, "expiration": { "type": ["string", "null"], "format": "date-time" } }, "required": ["enacted", "expiration"] }, "activeTeam": { "type": ["string", "null"] }, "departmentRoles": { "type": "object", "properties": { "academy": { "type": "integer" }, "operations": { "type": "integer" }, "logistics": { "type": "integer" }, "hr": { "type": "integer" }, "moderation": { "type": "integer" }, "it": { "type": "integer" }, "media": { "type": "integer" }, "finance": { "type": "integer" }, "community": { "type": "integer" } }, "required": ["academy", "operations", "logistics", "hr", "moderation", "it", "media", "finance", "community"] }, "requestedTeam": { "type": ["string", "null"] }, "staffPortalPreferencesBlob": { "type": ["string", "null"] }, "terminationReason": { "type": ["string", "null"] }, "isDispatch": { "type": "boolean" }, "isSuspended": { "type": "boolean" }, "id": { "type": "string" }, "created": { "type": "string", "format": "date-time" }, "updated": { "type": "string", "format": "date-time" }, "discordId": { "type": "string" }, "rsiHandle": { "type": ["string", "null"] }, "hasCitizenId": { "type": "boolean" }, "roles": { "type": "integer" }, "personType": { "type": "integer" }, "active": { "type": "boolean" }, "deactivationReason": { "type": "integer" }, "clientStats": { "type": "object", "properties": { "missions": { "$ref": "#/properties/practiceClientStats/properties/missions" } }, "required": ["missions"] }, "clientPortalPreferencesBlob": { "type": ["string", "null"] }, "activeEmergency": { "type": ["string", "null"] }, "allowAnonymousAlert": { "type": "boolean" }, "initialJoinDate": { "type": ["string", "null"], "format": "date-time" } }, "required": ["certifications", "rank", "staffStats", "practiceStaffStats", "practiceClientStats", "joinedMissions", "activeClass", "staffProfile", "lastSuspension", "activeTeam", "departmentRoles", "requestedTeam", "staffPortalPreferencesBlob", "terminationReason", "isDispatch", "isSuspended", "id", "created", "updated", "discordId", "rsiHandle", "hasCitizenId", "roles", "personType", "active", "deactivationReason", "clientStats", "clientPortalPreferencesBlob", "activeEmergency", "allowAnonymousAlert", "initialJoinDate"], "$id": "https://contracts.medrunner.invalid/contract112" };
 function validate685(data, { instancePath = "", parentData, parentDataProperty, rootData = data, dynamicAnchors = {} } = {}) {
   let vErrors = null;
   let errors = 0;
@@ -23766,9 +23766,10 @@ function validate684(data, { instancePath = "", parentData, parentDataProperty, 
                     }
                     if (valid4) {
                       if (data5.missionSuccessRate !== void 0) {
+                        let data14 = data5.missionSuccessRate;
                         const _errs29 = errors;
-                        if (!(typeof data5.missionSuccessRate == "number")) {
-                          validate684.errors = [{ instancePath: instancePath + "/staffStats/missionSuccessRate", schemaPath: "#/properties/staffStats/properties/missionSuccessRate/type", keyword: "type", params: { type: "number" }, message: "must be number" }];
+                        if (!(typeof data14 == "number") && data14 !== null) {
+                          validate684.errors = [{ instancePath: instancePath + "/staffStats/missionSuccessRate", schemaPath: "#/properties/staffStats/properties/missionSuccessRate/type", keyword: "type", params: { type: schema325.properties.staffStats.properties.missionSuccessRate.type }, message: "must be number,null" }];
                           return false;
                         }
                         var valid4 = _errs29 === errors;
@@ -23887,9 +23888,10 @@ function validate684(data, { instancePath = "", parentData, parentDataProperty, 
                         }
                         if (valid4) {
                           if (data5.dispatchSuccessRate !== void 0) {
+                            let data23 = data5.dispatchSuccessRate;
                             const _errs47 = errors;
-                            if (!(typeof data5.dispatchSuccessRate == "number")) {
-                              validate684.errors = [{ instancePath: instancePath + "/staffStats/dispatchSuccessRate", schemaPath: "#/properties/staffStats/properties/dispatchSuccessRate/type", keyword: "type", params: { type: "number" }, message: "must be number" }];
+                            if (!(typeof data23 == "number") && data23 !== null) {
+                              validate684.errors = [{ instancePath: instancePath + "/staffStats/dispatchSuccessRate", schemaPath: "#/properties/staffStats/properties/dispatchSuccessRate/type", keyword: "type", params: { type: schema325.properties.staffStats.properties.dispatchSuccessRate.type }, message: "must be number,null" }];
                               return false;
                             }
                             var valid4 = _errs47 === errors;
@@ -24088,9 +24090,10 @@ function validate684(data, { instancePath = "", parentData, parentDataProperty, 
                       }
                       if (valid9) {
                         if (data35.missionSuccessRate !== void 0) {
+                          let data37 = data35.missionSuccessRate;
                           const _errs74 = errors;
-                          if (!(typeof data35.missionSuccessRate == "number")) {
-                            validate684.errors = [{ instancePath: instancePath + "/practiceStaffStats/missionSuccessRate", schemaPath: "#/properties/practiceStaffStats/properties/missionSuccessRate/type", keyword: "type", params: { type: "number" }, message: "must be number" }];
+                          if (!(typeof data37 == "number") && data37 !== null) {
+                            validate684.errors = [{ instancePath: instancePath + "/practiceStaffStats/missionSuccessRate", schemaPath: "#/properties/practiceStaffStats/properties/missionSuccessRate/type", keyword: "type", params: { type: schema325.properties.practiceStaffStats.properties.missionSuccessRate.type }, message: "must be number,null" }];
                             return false;
                           }
                           var valid9 = _errs74 === errors;
@@ -24110,9 +24113,10 @@ function validate684(data, { instancePath = "", parentData, parentDataProperty, 
                           }
                           if (valid9) {
                             if (data35.dispatchSuccessRate !== void 0) {
+                              let data39 = data35.dispatchSuccessRate;
                               const _errs77 = errors;
-                              if (!(typeof data35.dispatchSuccessRate == "number")) {
-                                validate684.errors = [{ instancePath: instancePath + "/practiceStaffStats/dispatchSuccessRate", schemaPath: "#/properties/practiceStaffStats/properties/dispatchSuccessRate/type", keyword: "type", params: { type: "number" }, message: "must be number" }];
+                              if (!(typeof data39 == "number") && data39 !== null) {
+                                validate684.errors = [{ instancePath: instancePath + "/practiceStaffStats/dispatchSuccessRate", schemaPath: "#/properties/practiceStaffStats/properties/dispatchSuccessRate/type", keyword: "type", params: { type: schema325.properties.practiceStaffStats.properties.dispatchSuccessRate.type }, message: "must be number,null" }];
                                 return false;
                               }
                               var valid9 = _errs77 === errors;

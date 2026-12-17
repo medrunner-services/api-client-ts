@@ -640,12 +640,6 @@
         ],
         "default": null
       },
-      "teamName": {
-        "type": [
-          "string",
-          "null"
-        ]
-      },
       "statusChangedAt": {
         "type": [
           "string",
@@ -653,6 +647,12 @@
         ],
         "format": "date-time",
         "default": null
+      },
+      "teamName": {
+        "type": [
+          "string",
+          "null"
+        ]
       }
     },
     "required": [
@@ -736,7 +736,11 @@
             ]
           },
           "missionSuccessRate": {
-            "type": "number"
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Success fraction from 0 to 1: success / (success \u002B failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts."
           },
           "dispatchedMissions": {
             "type": "object",
@@ -774,7 +778,11 @@
             ]
           },
           "dispatchSuccessRate": {
-            "type": "number"
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Success fraction from 0 to 1: success / (success \u002B failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts."
           },
           "classStats": {
             "type": "object",
@@ -839,13 +847,21 @@
             "$ref": "#/properties/staffStats/properties/missions"
           },
           "missionSuccessRate": {
-            "type": "number"
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Success fraction from 0 to 1: success / (success \u002B failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts."
           },
           "dispatchedMissions": {
             "$ref": "#/properties/staffStats/properties/dispatchedMissions"
           },
           "dispatchSuccessRate": {
-            "type": "number"
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Success fraction from 0 to 1: success / (success \u002B failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts."
           },
           "classStats": {
             "$ref": "#/properties/staffStats/properties/classStats"
