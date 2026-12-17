@@ -19,7 +19,10 @@ export default abstract class ApiEndpoint {
 
   protected constructor(
     config: DefaultApiConfig,
-    public readonly tokenManager: TokenManager,
+    public readonly tokenManager: Pick<
+      TokenManager,
+      "getAccessToken" | "invalidateAccessToken" | "provider" | "config"
+    >,
     protected readonly log?: Logger,
     private readonly headerProvider?: HeaderProvider,
   ) {

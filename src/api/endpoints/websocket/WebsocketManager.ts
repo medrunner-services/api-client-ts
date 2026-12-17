@@ -61,12 +61,12 @@ export function createPresenceConnection(
 }
 
 export default class WebsocketManager {
-  private tokenManager: TokenManager;
+  private tokenManager: Pick<TokenManager, "getAccessToken">;
   protected readonly logger?: Logger;
 
   public constructor(
     private readonly config: DefaultApiConfig,
-    tokenManager: TokenManager,
+    tokenManager: Pick<TokenManager, "getAccessToken">,
     logger?: Logger,
   ) {
     this.tokenManager = tokenManager;
