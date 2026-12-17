@@ -108,7 +108,7 @@
         "serverError": 0,
         "canceled": 0
       },
-      "missionSuccessRate": null,
+      "missionSuccessRate": 0,
       "dispatchedMissions": {
         "success": 0,
         "failed": 0,
@@ -118,7 +118,7 @@
         "serverError": 0,
         "canceled": 0
       },
-      "dispatchSuccessRate": null,
+      "dispatchSuccessRate": 0,
       "classStats": {
         "medic": 0,
         "security": 0,
@@ -142,7 +142,7 @@
         "serverError": 0,
         "canceled": 0
       },
-      "missionSuccessRate": null,
+      "missionSuccessRate": 0,
       "dispatchedMissions": {
         "success": 0,
         "failed": 0,
@@ -152,7 +152,7 @@
         "serverError": 0,
         "canceled": 0
       },
-      "dispatchSuccessRate": null,
+      "dispatchSuccessRate": 0,
       "classStats": {
         "medic": 0,
         "security": 0,
