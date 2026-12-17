@@ -68,4 +68,64 @@ describe("presence lifecycle", () => {
     expect(connection.start).not.toHaveBeenCalled();
     expect(connection.stop).toHaveBeenCalledOnce();
   });
+  it("repairs a missed broadcast from the next authoritative heartbeat", async () => {
+    const { client, changed, connection } = setup();
+    client.start(); await vi.advanceTimersByTimeAsync(1);
+    connection.invoke.mockResolvedValueOnce({ available: true, snapshots: [snapshot(9)] });
+    await vi.advanceTimersByTimeAsync(30_000);
+    expect(changed.mock.lastCall![0].snapshots[0].revision).toBe(9);
+    expect(connection.invoke.mock.calls.at(-1)![1].interactionAgeMilliseconds).toBeGreaterThanOrEqual(30_000);
+    await client.stop();
+  });
+  it("re-registers automatic and manual reconnects without resetting interaction age", async () => {
+    const { client, connection } = setup();
+    client.start(); await vi.advanceTimersByTimeAsync(1);
+    await vi.advanceTimersByTimeAsync(5000);
+    const reconnected = connection.onreconnected.mock.calls[0][0];
+    reconnected(); await vi.advanceTimersByTimeAsync(1000);
+    expect(connection.invoke.mock.calls.at(-1)![1].interactionAgeMilliseconds).toBeGreaterThanOrEqual(5000);
+    connection.state = HubConnectionState.Disconnected;
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(connection.start).toHaveBeenCalledTimes(2);
+    expect(connection.invoke.mock.calls.at(-1)![1].sequence).toBeGreaterThan(1);
+    await client.stop();
+  });
+  it("rejects an old page report response arriving after navigation", async () => {
+    const { client, changed, connection } = setup();
+    let complete!: (result: { available: boolean; snapshots: ReturnType<typeof snapshot>[] }) => void;
+    connection.invoke.mockImplementationOnce(() => new Promise(resolve => { complete = resolve; }));
+    client.start(); await vi.advanceTimersByTimeAsync(1);
+    client.setScope({ ...scope, resourceId: "resource-b" });
+    complete({ available: true, snapshots: [snapshot(99)] });
+    await vi.advanceTimersByTimeAsync(1);
+    expect(changed.mock.lastCall![0].available).toBe(false);
+    await client.stop();
+  });
+  it("removes every browser listener and stops reports after logout/disposal", async () => {
+    const { client, connection } = setup();
+    const addWindow = vi.spyOn(window, "addEventListener"), removeWindow = vi.spyOn(window, "removeEventListener");
+    const addDocument = vi.spyOn(document, "addEventListener"), removeDocument = vi.spyOn(document, "removeEventListener");
+    client.start(); await vi.advanceTimersByTimeAsync(1); await client.stop();
+    const reports = connection.invoke.mock.calls.length;
+    for (const [name, handler] of addWindow.mock.calls) expect(removeWindow).toHaveBeenCalledWith(name, handler);
+    for (const [name, handler] of addDocument.mock.calls) expect(removeDocument).toHaveBeenCalledWith(name, handler);
+    expect(connection.off).toHaveBeenCalledWith("PresenceChanged", expect.any(Function));
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(connection.invoke).toHaveBeenCalledTimes(reports);
+  });
+  it("throttles trusted input and treats synthetic events as no manual interaction", async () => {
+    const { client, connection } = setup();
+    const add = vi.spyOn(window, "addEventListener");
+    client.start(); await vi.advanceTimersByTimeAsync(5000);
+    window.dispatchEvent(new Event("pointermove"));
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(connection.invoke).toHaveBeenCalledTimes(1);
+    const activity = add.mock.calls.find(([name]) => name === "pointermove")![1] as (event: Event) => void;
+    for (let i=0; i<100; i++) activity({ isTrusted: true } as Event);
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(connection.invoke).toHaveBeenCalledTimes(2);
+    expect(connection.invoke.mock.calls.at(-1)![1].interactionAgeMilliseconds).toBeLessThanOrEqual(1000);
+    await client.stop();
+  });
+
 });
