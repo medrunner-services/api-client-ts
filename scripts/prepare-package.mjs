@@ -17,7 +17,9 @@ function build(cwd) {
 if (!source.split(path.sep).includes("node_modules")) {
   build(source);
 } else {
-  const workspace = await mkdtemp(path.join(os.tmpdir(), "medrunner-sdk-build-"));
+  // pnpm can also redirect TMPDIR below its node_modules store.
+  const temporaryRoot = os.tmpdir().split(path.sep).includes("node_modules") ? os.homedir() : os.tmpdir();
+  const workspace = await mkdtemp(path.join(temporaryRoot, ".medrunner-sdk-build-"));
   try {
     for (const name of ["src", "openapi", "scripts", "package.json", "tsconfig.json", "tsup.config.ts", "pnpm-workspace.yaml"])
       await cp(path.join(source, name), path.join(workspace, name), { recursive: true });
