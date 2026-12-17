@@ -128,4 +128,39 @@ describe("presence lifecycle", () => {
     await client.stop();
   });
 
+  it("buffers a newer broadcast until the initial report establishes its generation", async () => {
+    const { client, changed, handlers, connection } = setup();
+    let complete!: (result: { available: boolean; snapshots: ReturnType<typeof snapshot>[] }) => void;
+    connection.invoke.mockImplementationOnce(() => new Promise(resolve => { complete = resolve; }));
+    client.start(); await vi.advanceTimersByTimeAsync(1);
+    handlers.get("PresenceChanged")!(snapshot(3));
+    handlers.get("PresenceChanged")!(snapshot(20, "retired-generation"));
+    complete({ available: true, snapshots: [snapshot(1)] });
+    await vi.advanceTimersByTimeAsync(1);
+    expect(changed.mock.lastCall![0].snapshots[0].revision).toBe(3);
+    expect(changed.mock.lastCall![0].snapshots[0].generation).toBe("generation");
+    await client.stop();
+  });
+  it("does not resurrect stale availability from queued events after disconnect or disposal", async () => {
+    const { client, changed, handlers, connection } = setup();
+    client.start(); await vi.advanceTimersByTimeAsync(1);
+    connection.onclose.mock.calls[0][0]();
+    const unavailable = changed.mock.calls.length;
+    handlers.get("PresenceChanged")!(snapshot(4));
+    expect(changed).toHaveBeenCalledTimes(unavailable);
+    expect(changed.mock.lastCall![0].available).toBe(false);
+    await client.stop();
+    const stopped = changed.mock.calls.length;
+    handlers.get("PresenceChanged")!(snapshot(5));
+    expect(changed).toHaveBeenCalledTimes(stopped);
+  });
+  it("keys equivalent scopes independently of JSON property order", async () => {
+    const { client, changed, handlers } = setup();
+    client.start(); await vi.advanceTimersByTimeAsync(1);
+    handlers.get("PresenceChanged")!({ ...snapshot(3), scope: { resourceId: scope.resourceId, page: scope.page, portal: scope.portal } });
+    expect(changed.mock.lastCall![0].snapshots).toHaveLength(1);
+    expect(changed.mock.lastCall![0].snapshots[0].revision).toBe(3);
+    await client.stop();
+  });
+
 });

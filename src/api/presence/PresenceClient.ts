@@ -4,6 +4,12 @@ import { parseEvent } from "../../contracts/ApiContract";
 import type { PresenceReport, PresenceResult } from "../../contracts/generated/events";
 import type { PresenceScope, PresenceSnapshot } from "./PresenceTypes";
 
+const scopeKey = (scope: PresenceScope): string =>
+  JSON.stringify([scope.portal, scope.page, scope.resourceId?.toLowerCase() ?? null]);
+const belongsTo = (candidate: PresenceScope, page: PresenceScope): boolean =>
+  scopeKey(candidate) === scopeKey(page) ||
+  (candidate.portal === page.portal && candidate.page === "$portal" && candidate.resourceId === null);
+
 /** A single owner of browser observations, retries and revisioned presence snapshots. */
 export class PresenceClient {
   private connection?: HubConnection;
@@ -16,6 +22,9 @@ export class PresenceClient {
   private busy = false;
   private disposed = false;
   private snapshots = new Map<string, PresenceSnapshot>();
+  private pending = new Map<string, PresenceSnapshot>();
+  private reportingScope?: PresenceScope;
+  private synchronized = false;
 
   constructor(
     private readonly initialize: () => Promise<HubConnection>,
@@ -31,11 +40,15 @@ export class PresenceClient {
     this.dirty = true;
   };
   private unavailable = (): void => {
+    this.synchronized = false;
+    this.snapshots.clear();
+    this.pending.clear();
+    this.lastReport = -Infinity;
     if (!this.disposed) this.changed({ available: false, snapshots: [] });
   };
 
   setScope(scope: PresenceScope): void {
-    if (JSON.stringify(this.scope) === JSON.stringify(scope)) return;
+    if (this.scope && scopeKey(this.scope) === scopeKey(scope)) return;
     this.scope = scope;
     this.snapshots.clear();
     this.dirty = true;
@@ -55,13 +68,26 @@ export class PresenceClient {
   }
 
   private receive = (value: unknown): void => {
+    if (this.disposed || !this.scope || this.connection?.state !== HubConnectionState.Connected) return;
     try {
       const payload = parseEvent("PresenceResult", { available: true, snapshots: [value] });
       const snapshot = payload.snapshots[0];
-      const key = JSON.stringify(snapshot.scope);
+      if (!belongsTo(snapshot.scope, this.scope)) return;
+      const key = scopeKey(snapshot.scope);
+      if (this.reportingScope === this.scope) {
+        const pendingKey = JSON.stringify([key, snapshot.generation]);
+        const previous = this.pending.get(pendingKey);
+        if (!previous || snapshot.revision >= previous.revision) this.pending.set(pendingKey, snapshot);
+      }
       const current = this.snapshots.get(key);
-      // Only a report response can establish a scope generation after a restart.
-      if (!current || current.generation !== snapshot.generation || snapshot.revision < current.revision) return;
+      // Only a successful report can establish availability or a new generation.
+      if (
+        !this.synchronized ||
+        !current ||
+        current.generation !== snapshot.generation ||
+        snapshot.revision < current.revision
+      )
+        return;
       this.snapshots.set(key, snapshot);
       this.changed({ available: true, snapshots: [...this.snapshots.values()] });
     } catch {
@@ -96,6 +122,8 @@ export class PresenceClient {
       if (this.connection.state !== HubConnectionState.Connected) return;
       if (!this.dirty && performance.now() - this.lastReport < 30_000) return;
       const scope = this.scope;
+      this.reportingScope = scope;
+      this.pending.clear();
       this.dirty = false;
       const report: PresenceReport = {
         scope,
@@ -111,21 +139,28 @@ export class PresenceClient {
         return;
       }
       for (const snapshot of result.snapshots) {
-        const key = JSON.stringify(snapshot.scope);
+        if (!belongsTo(snapshot.scope, scope)) continue;
+        const key = scopeKey(snapshot.scope);
+        const pending = this.pending.get(JSON.stringify([key, snapshot.generation]));
+        const next = pending && pending.revision > snapshot.revision ? pending : snapshot;
         const current = this.snapshots.get(key);
-        if (!current || current.generation !== snapshot.generation || snapshot.revision >= current.revision)
-          this.snapshots.set(key, snapshot);
+        if (!current || current.generation !== next.generation || next.revision >= current.revision)
+          this.snapshots.set(key, next);
       }
+      this.synchronized = true;
       this.lastReport = performance.now();
       this.changed({ available: true, snapshots: [...this.snapshots.values()] });
     } catch {
       this.unavailable();
     } finally {
+      this.reportingScope = undefined;
+      this.pending.clear();
       this.busy = false;
     }
   }
 
   async stop(): Promise<void> {
+    this.unavailable();
     this.disposed = true;
     clearInterval(this.timer);
     for (const event of ["pointerdown", "pointermove", "keydown", "touchstart", "scroll", "focus"])
