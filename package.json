@@ -4,7 +4,7 @@
   "description": "Wrapper library for the Medrunner API",
   "packageManager": "pnpm@11.29.0",
   "scripts": {
-    "build": "pnpm run contracts:generate && tsup",
+    "build": "pnpm run contracts:generate && tsup && node scripts/check-package.mjs",
     "test": "pnpm run build && vitest run",
     "build:docs": "tsc -p tsconfig.docs.json",
     "lint": "eslint src",
@@ -15,7 +15,8 @@
     "update-packages": "pnpm ncu",
     "contracts:generate": "node scripts/generate-contracts.mjs",
     "contracts:check": "pnpm run contracts:generate && git diff --exit-code -- src/contracts/generated",
-    "contracts:import": "node scripts/import-contracts.mjs"
+    "contracts:import": "node scripts/import-contracts.mjs",
+    "prepare": "node scripts/prepare-package.mjs"
   },
   "publishConfig": {
     "access": "public",

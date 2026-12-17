@@ -1341,5 +1341,7 @@ export const eventValidators = {
   "ChatMessage": "contract114",
   "AuditLog": "contract115",
   "FannedContent": "contract116",
-  "Deployment": "contract117"
+  "Deployment": "contract117",
+  "PresenceReport": "contract118",
+  "PresenceResult": "contract119"
 } as const;

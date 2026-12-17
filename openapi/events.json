@@ -740,7 +740,7 @@
               "number",
               "null"
             ],
-            "description": "Success fraction from 0 to 1: success / (success \u002B failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts."
+            "description": "Success fraction from 0 to 1: success / (success + failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts."
           },
           "dispatchedMissions": {
             "type": "object",
@@ -782,7 +782,7 @@
               "number",
               "null"
             ],
-            "description": "Success fraction from 0 to 1: success / (success \u002B failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts."
+            "description": "Success fraction from 0 to 1: success / (success + failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts."
           },
           "classStats": {
             "type": "object",
@@ -851,7 +851,7 @@
               "number",
               "null"
             ],
-            "description": "Success fraction from 0 to 1: success / (success \u002B failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts."
+            "description": "Success fraction from 0 to 1: success / (success + failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts."
           },
           "dispatchedMissions": {
             "$ref": "#/properties/staffStats/properties/dispatchedMissions"
@@ -861,7 +861,7 @@
               "number",
               "null"
             ],
-            "description": "Success fraction from 0 to 1: success / (success \u002B failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts."
+            "description": "Success fraction from 0 to 1: success / (success + failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts."
           },
           "classStats": {
             "$ref": "#/properties/staffStats/properties/classStats"
@@ -1431,6 +1431,140 @@
     "required": [
       "clientType",
       "version"
+    ]
+  },
+  "PresenceReport": {
+    "type": "object",
+    "properties": {
+      "scope": {
+        "type": "object",
+        "properties": {
+          "portal": {
+            "enum": [
+              "Client",
+              "Staff"
+            ]
+          },
+          "page": {
+            "type": "string"
+          },
+          "resourceId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "portal",
+          "page",
+          "resourceId"
+        ]
+      },
+      "sequence": {
+        "type": "integer"
+      },
+      "interactionAgeMilliseconds": {
+        "type": "integer"
+      },
+      "focused": {
+        "type": "boolean"
+      },
+      "visible": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "scope",
+      "sequence",
+      "interactionAgeMilliseconds",
+      "focused",
+      "visible"
+    ]
+  },
+  "PresenceResult": {
+    "type": "object",
+    "properties": {
+      "available": {
+        "type": "boolean"
+      },
+      "snapshots": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "scope": {
+              "type": "object",
+              "properties": {
+                "portal": {
+                  "enum": [
+                    "Client",
+                    "Staff"
+                  ]
+                },
+                "page": {
+                  "type": "string"
+                },
+                "resourceId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "portal",
+                "page",
+                "resourceId"
+              ]
+            },
+            "generation": {
+              "type": "string"
+            },
+            "revision": {
+              "type": "integer"
+            },
+            "counts": {
+              "type": "object",
+              "properties": {
+                "active": {
+                  "type": "integer"
+                },
+                "idle": {
+                  "type": "integer"
+                },
+                "away": {
+                  "type": "integer"
+                },
+                "total": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "active",
+                "idle",
+                "away",
+                "total"
+              ]
+            },
+            "observedAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "scope",
+            "generation",
+            "revision",
+            "counts",
+            "observedAt"
+          ]
+        }
+      }
+    },
+    "required": [
+      "available",
+      "snapshots"
     ]
   }
 }

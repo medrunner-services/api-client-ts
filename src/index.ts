@@ -117,3 +117,9 @@ export {
 export * from "./contracts/ApiContract";
 
 export type { AttachMessageRequest } from "./api/endpoints/emergency/request/AttachMessageRequest";
+
+export type { PresenceReport, PresenceResult } from "./contracts/generated/events";
+export type { PresenceScope, PresenceSnapshot, PresenceCounts } from "./api/presence/PresenceTypes";
+export { PresenceClient } from "./api/presence/PresenceClient";
+
+export { createPresenceConnection } from "./api/endpoints/websocket/WebsocketManager";

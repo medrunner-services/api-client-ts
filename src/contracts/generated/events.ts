@@ -9,6 +9,8 @@ export interface EventPayloads {
   AuditLog: AuditLog;
   FannedContent: FannedContent;
   Deployment: Deployment;
+  PresenceReport: PresenceReport;
+  PresenceResult: PresenceResult;
 }
 export interface Emergency {
   id: string;
@@ -370,5 +372,41 @@ export interface FannedContent {
 export interface Deployment {
   clientType: number;
   version: string;
+  [k: string]: unknown;
+}
+export interface PresenceReport {
+  scope: {
+    portal: "Client" | "Staff";
+    page: string;
+    resourceId: string | null;
+    [k: string]: unknown;
+  };
+  sequence: number;
+  interactionAgeMilliseconds: number;
+  focused: boolean;
+  visible: boolean;
+  [k: string]: unknown;
+}
+export interface PresenceResult {
+  available: boolean;
+  snapshots: {
+    scope: {
+      portal: "Client" | "Staff";
+      page: string;
+      resourceId: string | null;
+      [k: string]: unknown;
+    };
+    generation: string;
+    revision: number;
+    counts: {
+      active: number;
+      idle: number;
+      away: number;
+      total: number;
+      [k: string]: unknown;
+    };
+    observedAt: string;
+    [k: string]: unknown;
+  }[];
   [k: string]: unknown;
 }
