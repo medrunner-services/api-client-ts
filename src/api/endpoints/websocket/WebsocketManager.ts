@@ -29,6 +29,37 @@ class WSLogger implements ILogger {
   }
 }
 
+function createHubConnection(
+  config: Pick<DefaultApiConfig, "baseUrl" | "cookieAuth">,
+  tokenManager: Pick<TokenManager, "getAccessToken">,
+  hubPath: string,
+  logger?: Logger,
+): HubConnection {
+  return new HubConnectionBuilder()
+    .withAutomaticReconnect({
+      nextRetryDelayInMilliseconds: retryContext => {
+        if (retryContext.previousRetryCount >= 10) return null;
+        return Math.min(500 * Math.pow(2, retryContext.previousRetryCount), 5000);
+      },
+    })
+    .withUrl(`${config.baseUrl}${hubPath}`, {
+      withCredentials: config.cookieAuth,
+
+      accessTokenFactory: async (): Promise<string> =>
+        (await tokenManager.getAccessToken("WS accessTokenFactory")) ?? "",
+    })
+    .configureLogging(new WSLogger(logger))
+    .build();
+}
+
+/** Creates presence transport using an existing session owner, including older staff SDKs. */
+export function createPresenceConnection(
+  config: Pick<DefaultApiConfig, "baseUrl" | "cookieAuth">,
+  tokenManager: Pick<TokenManager, "getAccessToken">,
+): HubConnection {
+  return createHubConnection(config, tokenManager, "/hub/presence");
+}
+
 export default class WebsocketManager {
   private tokenManager: TokenManager;
   protected readonly logger?: Logger;
@@ -43,21 +74,7 @@ export default class WebsocketManager {
   }
 
   public async establishConnection(hubPath = "/hub/emergency"): Promise<HubConnection> {
-    const connection = new HubConnectionBuilder()
-      .withAutomaticReconnect({
-        nextRetryDelayInMilliseconds: retryContext => {
-          if (retryContext.previousRetryCount >= 10) return null;
-          return Math.min(500 * Math.pow(2, retryContext.previousRetryCount), 5000);
-        },
-      })
-      .withUrl(`${this.config.baseUrl}${hubPath}`, {
-        withCredentials: this.config.cookieAuth,
-
-        accessTokenFactory: async (): Promise<string> =>
-          (await this.tokenManager.getAccessToken("WS accessTokenFactory")) ?? "",
-      })
-      .configureLogging(new WSLogger(this.logger))
-      .build();
+    const connection = createHubConnection(this.config, this.tokenManager, hubPath, this.logger);
     const originalOn = connection.on.bind(connection);
     const originalOff = connection.off.bind(connection);
     const wrappers = new Map<string, Map<(...args: unknown[]) => void, (...args: unknown[]) => void>>();
