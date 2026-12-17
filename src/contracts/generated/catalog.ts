@@ -1315,6 +1315,15 @@ export const routes = [
     "requestRequired": false
   },
   {
+    "path": "/Team/{teamId}/deployment/{deploymentId}/withdraw",
+    "method": "POST",
+    "responses": {
+      "200": "contract1"
+    },
+    "request": "contract110",
+    "requestRequired": true
+  },
+  {
     "path": "/Emergency/{emergencyId}/participation/{teamId}/{deploymentId}/{staffId}/{membershipId}",
     "method": "DELETE",
     "responses": {
@@ -1334,14 +1343,14 @@ export const routes = [
   }
 ] as const;
 export const eventValidators = {
-  "Emergency": "contract110",
-  "Team": "contract111",
-  "Staff": "contract112",
-  "Client": "contract113",
-  "ChatMessage": "contract114",
-  "AuditLog": "contract115",
-  "FannedContent": "contract116",
-  "Deployment": "contract117",
-  "PresenceReport": "contract118",
-  "PresenceResult": "contract119"
+  "Emergency": "contract111",
+  "Team": "contract112",
+  "Staff": "contract113",
+  "Client": "contract114",
+  "ChatMessage": "contract115",
+  "AuditLog": "contract116",
+  "FannedContent": "contract117",
+  "Deployment": "contract118",
+  "PresenceReport": "contract119",
+  "PresenceResult": "contract120"
 } as const;

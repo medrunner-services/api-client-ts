@@ -36886,6 +36886,333 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/Team/{teamId}/deployment/{deploymentId}/withdraw": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    teamId: string;
+                    deploymentId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["WithdrawDeploymentRequest"];
+                    "text/json": components["schemas"]["WithdrawDeploymentRequest"];
+                    "application/*+json": components["schemas"]["WithdrawDeploymentRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        /** @description Server-assigned ID of this HTTP attempt. */
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["Team"];
+                        "application/json": components["schemas"]["Team"];
+                        "text/json": components["schemas"]["Team"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        /** @description Server-assigned ID of this HTTP attempt. */
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": {
+                            type?: null | string;
+                            title?: null | string;
+                            /** Format: int32 */
+                            status?: null | number;
+                            detail?: null | string;
+                            instance?: null | string;
+                            requestId: string;
+                            traceId?: null | string;
+                            /** Format: int32 */
+                            errorCode?: null | number | string;
+                            errors?: null | {
+                                [key: string]: string[];
+                            };
+                        };
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        /** @description Server-assigned ID of this HTTP attempt. */
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": {
+                            type?: null | string;
+                            title?: null | string;
+                            /** Format: int32 */
+                            status?: null | number;
+                            detail?: null | string;
+                            instance?: null | string;
+                            requestId: string;
+                            traceId?: null | string;
+                            /** Format: int32 */
+                            errorCode?: null | number | string;
+                            errors?: null | {
+                                [key: string]: string[];
+                            };
+                        };
+                    };
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        /** @description Server-assigned ID of this HTTP attempt. */
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": {
+                            type?: null | string;
+                            title?: null | string;
+                            /** Format: int32 */
+                            status?: null | number;
+                            detail?: null | string;
+                            instance?: null | string;
+                            requestId: string;
+                            traceId?: null | string;
+                            /** Format: int32 */
+                            errorCode?: null | number | string;
+                            errors?: null | {
+                                [key: string]: string[];
+                            };
+                        };
+                    };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        /** @description Server-assigned ID of this HTTP attempt. */
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": {
+                            type?: null | string;
+                            title?: null | string;
+                            /** Format: int32 */
+                            status?: null | number;
+                            detail?: null | string;
+                            instance?: null | string;
+                            requestId: string;
+                            traceId?: null | string;
+                            /** Format: int32 */
+                            errorCode?: null | number | string;
+                            errors?: null | {
+                                [key: string]: string[];
+                            };
+                        };
+                    };
+                };
+                /** @description Method Not Allowed */
+                405: {
+                    headers: {
+                        /** @description Server-assigned ID of this HTTP attempt. */
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": {
+                            type?: null | string;
+                            title?: null | string;
+                            /** Format: int32 */
+                            status?: null | number;
+                            detail?: null | string;
+                            instance?: null | string;
+                            requestId: string;
+                            traceId?: null | string;
+                            /** Format: int32 */
+                            errorCode?: null | number | string;
+                            errors?: null | {
+                                [key: string]: string[];
+                            };
+                        };
+                    };
+                };
+                /** @description Conflict */
+                409: {
+                    headers: {
+                        /** @description Server-assigned ID of this HTTP attempt. */
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": {
+                            type?: null | string;
+                            title?: null | string;
+                            /** Format: int32 */
+                            status?: null | number;
+                            detail?: null | string;
+                            instance?: null | string;
+                            team?: {
+                                id: string;
+                                /** Format: date-time */
+                                created: string;
+                                /** Format: date-time */
+                                updated: string;
+                                emergency: {
+                                    id: string;
+                                    missionName: string;
+                                };
+                                members: {
+                                    discordId: string;
+                                    id: string;
+                                    rsiHandle: string;
+                                    /** @enum {integer} */
+                                    class: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
+                                    /** Format: date-time */
+                                    joinTime: string;
+                                }[];
+                                waitList: {
+                                    userId: string;
+                                    rsiHandle: string;
+                                    /** Format: date-time */
+                                    joinTime: string;
+                                }[];
+                                /** @enum {integer} */
+                                status: 0 | 1 | 2 | 3 | 4 | 5;
+                                unit: string;
+                                /** Format: int32 */
+                                teamId: number | string;
+                                discordVoiceChannelId: null | string;
+                                /** Format: int32 */
+                                order: number | string;
+                                currentDeployment: {
+                                    id: string;
+                                    emergencyId: string;
+                                    missionName: string;
+                                    /** @enum {integer} */
+                                    role: 0 | 1;
+                                    /** @enum {integer} */
+                                    phase: 0 | 1 | 2 | 3;
+                                    /** Format: date-time */
+                                    assignedAt: string;
+                                    /** Format: date-time */
+                                    embarkedAt: null | string;
+                                    /** Format: date-time */
+                                    returningAt: null | string;
+                                    /** Format: date-time */
+                                    arrivedAt: null | string;
+                                };
+                                /** Format: date-time */
+                                statusChangedAt: null | string;
+                                teamName: null | string;
+                            };
+                            requestId: string;
+                            traceId?: null | string;
+                            /** Format: int32 */
+                            errorCode?: null | number | string;
+                            errors?: null | {
+                                [key: string]: string[];
+                            };
+                        };
+                    };
+                };
+                /** @description Too Many Requests */
+                429: {
+                    headers: {
+                        /** @description Server-assigned ID of this HTTP attempt. */
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": {
+                            type?: null | string;
+                            title?: null | string;
+                            /** Format: int32 */
+                            status?: null | number;
+                            detail?: null | string;
+                            instance?: null | string;
+                            requestId: string;
+                            traceId?: null | string;
+                            /** Format: int32 */
+                            errorCode?: null | number | string;
+                            errors?: null | {
+                                [key: string]: string[];
+                            };
+                        };
+                    };
+                };
+                /** @description Internal Server Error */
+                500: {
+                    headers: {
+                        /** @description Server-assigned ID of this HTTP attempt. */
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": {
+                            type?: null | string;
+                            title?: null | string;
+                            /** Format: int32 */
+                            status?: null | number;
+                            detail?: null | string;
+                            instance?: null | string;
+                            requestId: string;
+                            traceId?: null | string;
+                            /** Format: int32 */
+                            errorCode?: null | number | string;
+                            errors?: null | {
+                                [key: string]: string[];
+                            };
+                        };
+                    };
+                };
+                /** @description Service Unavailable */
+                503: {
+                    headers: {
+                        /** @description Server-assigned ID of this HTTP attempt. */
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": {
+                            type?: null | string;
+                            title?: null | string;
+                            /** Format: int32 */
+                            status?: null | number;
+                            detail?: null | string;
+                            instance?: null | string;
+                            requestId: string;
+                            traceId?: null | string;
+                            /** Format: int32 */
+                            errorCode?: null | number | string;
+                            errors?: null | {
+                                [key: string]: string[];
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -37987,6 +38314,7 @@ export interface components {
             class: components["schemas"]["Class"];
             canRemove: boolean;
             canReinstate: boolean;
+            ineligibilityReason: null | components["schemas"]["ParticipationIneligibilityReason"];
         };
         TeamParticipation: {
             teamId: string;
@@ -37994,7 +38322,13 @@ export interface components {
             pending: components["schemas"]["ParticipationMember"][];
             unchanged: components["schemas"]["ParticipationMember"][];
             excluded: components["schemas"]["ParticipationMember"][];
+            ineligible: components["schemas"]["ParticipationMember"][];
         };
+        WithdrawDeploymentRequest: {
+            expectedPhase: components["schemas"]["DeploymentPhase"];
+            confirmed: boolean;
+        };
+        ParticipationIneligibilityReason: number;
     };
     responses: never;
     parameters: never;
