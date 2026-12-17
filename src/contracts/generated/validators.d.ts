@@ -118,3 +118,4 @@ export declare const contract116: { (value: unknown): boolean; errors?: { instan
 export declare const contract117: { (value: unknown): boolean; errors?: { instancePath: string; keyword: string; params: Record<string, unknown> }[] | null };
 export declare const contract118: { (value: unknown): boolean; errors?: { instancePath: string; keyword: string; params: Record<string, unknown> }[] | null };
 export declare const contract119: { (value: unknown): boolean; errors?: { instancePath: string; keyword: string; params: Record<string, unknown> }[] | null };
+export declare const contract120: { (value: unknown): boolean; errors?: { instancePath: string; keyword: string; params: Record<string, unknown> }[] | null };
