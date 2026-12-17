@@ -92,6 +92,17 @@ const accessTokenProvider = new OidcClientCredentialsTokenProvider({
 The provider verifies that the discovery document advertises the configured issuer before requesting a token.
 Do not combine `discoveryDocumentUrl` with `discoveryAlgorithm` because an explicit document URL does not require derivation.
 
+## Mission success rates
+
+Client alert, responder, dispatcher, staff/practice and aggregated team success rates are nullable fractions.
+A measured rate is `success / (success + failed)` in `[0, 1]`; `null` means there are no successful or failed outcomes.
+Other outcomes do not enter the denominator, and team rates use summed counts before division.
+
+Consumers must check for `null` before converting numeric strings or multiplying by 100 for display.
+A measured `0` is a valid 0% result. HTTP contracts retain numeric-string support; events accept numbers or null.
+This replaces the API's historical client `-1` and staff/team no-outcome `0` markers.
+Update SDK consumers before deploying the nullable API producer.
+
 ## Creating a new package version
 
 ```mermaid
