@@ -37287,8 +37287,11 @@ export interface components {
         EmergencyClientInfo: {
             /** Format: int32 */
             totalEmergencies: number | string;
-            /** Format: double */
-            emergencySuccessRate: number | string;
+            /**
+             * Format: double
+             * @description Success fraction from 0 to 1: success / (success + failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts.
+             */
+            emergencySuccessRate: null | number | string;
             /** Format: date-time */
             joinDate: string;
             personType: components["schemas"]["PersonType"];
@@ -37606,10 +37609,16 @@ export interface components {
         ResponderDetails: {
             id: string;
             level: components["schemas"]["Level"];
-            /** Format: double */
-            missionSuccessRate: number | string;
-            /** Format: double */
-            dispatchSuccessRate: number | string;
+            /**
+             * Format: double
+             * @description Success fraction from 0 to 1: success / (success + failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts.
+             */
+            missionSuccessRate: null | number | string;
+            /**
+             * Format: double
+             * @description Success fraction from 0 to 1: success / (success + failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts.
+             */
+            dispatchSuccessRate: null | number | string;
         };
         ResponderPartner: {
             id: string;
@@ -37803,11 +37812,17 @@ export interface components {
         };
         StaffStats: {
             missions: components["schemas"]["EmergencyStats"];
-            /** Format: double */
-            missionSuccessRate: number | string;
+            /**
+             * Format: double
+             * @description Success fraction from 0 to 1: success / (success + failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts.
+             */
+            missionSuccessRate: null | number | string;
             dispatchedMissions: components["schemas"]["EmergencyStats"];
-            /** Format: double */
-            dispatchSuccessRate: number | string;
+            /**
+             * Format: double
+             * @description Success fraction from 0 to 1: success / (success + failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts.
+             */
+            dispatchSuccessRate: null | number | string;
             classStats: components["schemas"]["ClassStats"];
             level: components["schemas"]["Level"];
         };
@@ -37867,8 +37882,11 @@ export interface components {
         };
         TeamDetails: {
             stats: components["schemas"]["ResponderDetails"][];
-            /** Format: double */
-            aggregatedSuccessRate: number | string;
+            /**
+             * Format: double
+             * @description Success fraction from 0 to 1: success / (success + failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts.
+             */
+            aggregatedSuccessRate: null | number | string;
         };
         TeamEmergency: {
             id: string;

@@ -113368,10 +113368,12 @@
           "emergencySuccessRate": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
+              "null",
               "number",
               "string"
             ],
-            "format": "double"
+            "format": "double",
+            "description": "Success fraction from 0 to 1: success / (success + failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts."
           },
           "joinDate": {
             "type": "string",
@@ -115027,18 +115029,22 @@
           "missionSuccessRate": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
+              "null",
               "number",
               "string"
             ],
-            "format": "double"
+            "format": "double",
+            "description": "Success fraction from 0 to 1: success / (success + failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts."
           },
           "dispatchSuccessRate": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
+              "null",
               "number",
               "string"
             ],
-            "format": "double"
+            "format": "double",
+            "description": "Success fraction from 0 to 1: success / (success + failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts."
           }
         }
       },
@@ -115872,10 +115878,12 @@
           "missionSuccessRate": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
+              "null",
               "number",
               "string"
             ],
-            "format": "double"
+            "format": "double",
+            "description": "Success fraction from 0 to 1: success / (success + failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts."
           },
           "dispatchedMissions": {
             "$ref": "#/components/schemas/EmergencyStats"
@@ -115883,10 +115891,12 @@
           "dispatchSuccessRate": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
+              "null",
               "number",
               "string"
             ],
-            "format": "double"
+            "format": "double",
+            "description": "Success fraction from 0 to 1: success / (success + failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts."
           },
           "classStats": {
             "$ref": "#/components/schemas/ClassStats"
@@ -116137,10 +116147,12 @@
           "aggregatedSuccessRate": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
             "type": [
+              "null",
               "number",
               "string"
             ],
-            "format": "double"
+            "format": "double",
+            "description": "Success fraction from 0 to 1: success / (success + failed). Other outcomes are excluded. Null means no successful or failed outcomes. Team rates use summed outcome counts."
           }
         }
       },
