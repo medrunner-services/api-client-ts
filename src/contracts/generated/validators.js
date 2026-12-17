@@ -25825,6 +25825,396 @@ function validate697(data, { instancePath = "", parentData, parentDataProperty, 
   return errors === 0;
 }
 validate697.evaluated = { "props": { "clientType": true, "version": true }, "dynamicProps": false, "dynamicItems": false };
+var contract118 = validate698;
+var schema335 = { "type": "object", "properties": { "scope": { "type": "object", "properties": { "portal": { "enum": ["Client", "Staff"] }, "page": { "type": "string" }, "resourceId": { "type": ["string", "null"] } }, "required": ["portal", "page", "resourceId"] }, "sequence": { "type": "integer" }, "interactionAgeMilliseconds": { "type": "integer" }, "focused": { "type": "boolean" }, "visible": { "type": "boolean" } }, "required": ["scope", "sequence", "interactionAgeMilliseconds", "focused", "visible"], "$id": "https://contracts.medrunner.invalid/contract118" };
+function validate698(data, { instancePath = "", parentData, parentDataProperty, rootData = data, dynamicAnchors = {} } = {}) {
+  ;
+  let vErrors = null;
+  let errors = 0;
+  const evaluated0 = validate698.evaluated;
+  if (evaluated0.dynamicProps) {
+    evaluated0.props = void 0;
+  }
+  if (evaluated0.dynamicItems) {
+    evaluated0.items = void 0;
+  }
+  if (errors === 0) {
+    if (data && typeof data == "object" && !Array.isArray(data)) {
+      let missing0;
+      if (data.scope === void 0 && (missing0 = "scope") || data.sequence === void 0 && (missing0 = "sequence") || data.interactionAgeMilliseconds === void 0 && (missing0 = "interactionAgeMilliseconds") || data.focused === void 0 && (missing0 = "focused") || data.visible === void 0 && (missing0 = "visible")) {
+        validate698.errors = [{ instancePath, schemaPath: "#/required", keyword: "required", params: { missingProperty: missing0 }, message: "must have required property '" + missing0 + "'" }];
+        return false;
+      } else {
+        if (data.scope !== void 0) {
+          let data0 = data.scope;
+          const _errs1 = errors;
+          if (errors === _errs1) {
+            if (data0 && typeof data0 == "object" && !Array.isArray(data0)) {
+              let missing1;
+              if (data0.portal === void 0 && (missing1 = "portal") || data0.page === void 0 && (missing1 = "page") || data0.resourceId === void 0 && (missing1 = "resourceId")) {
+                validate698.errors = [{ instancePath: instancePath + "/scope", schemaPath: "#/properties/scope/required", keyword: "required", params: { missingProperty: missing1 }, message: "must have required property '" + missing1 + "'" }];
+                return false;
+              } else {
+                if (data0.portal !== void 0) {
+                  let data1 = data0.portal;
+                  const _errs3 = errors;
+                  if (!(data1 === "Client" || data1 === "Staff")) {
+                    validate698.errors = [{ instancePath: instancePath + "/scope/portal", schemaPath: "#/properties/scope/properties/portal/enum", keyword: "enum", params: { allowedValues: schema335.properties.scope.properties.portal.enum }, message: "must be equal to one of the allowed values" }];
+                    return false;
+                  }
+                  var valid1 = _errs3 === errors;
+                } else {
+                  var valid1 = true;
+                }
+                if (valid1) {
+                  if (data0.page !== void 0) {
+                    const _errs4 = errors;
+                    if (typeof data0.page !== "string") {
+                      validate698.errors = [{ instancePath: instancePath + "/scope/page", schemaPath: "#/properties/scope/properties/page/type", keyword: "type", params: { type: "string" }, message: "must be string" }];
+                      return false;
+                    }
+                    var valid1 = _errs4 === errors;
+                  } else {
+                    var valid1 = true;
+                  }
+                  if (valid1) {
+                    if (data0.resourceId !== void 0) {
+                      let data3 = data0.resourceId;
+                      const _errs6 = errors;
+                      if (typeof data3 !== "string" && data3 !== null) {
+                        validate698.errors = [{ instancePath: instancePath + "/scope/resourceId", schemaPath: "#/properties/scope/properties/resourceId/type", keyword: "type", params: { type: schema335.properties.scope.properties.resourceId.type }, message: "must be string,null" }];
+                        return false;
+                      }
+                      var valid1 = _errs6 === errors;
+                    } else {
+                      var valid1 = true;
+                    }
+                  }
+                }
+              }
+            } else {
+              validate698.errors = [{ instancePath: instancePath + "/scope", schemaPath: "#/properties/scope/type", keyword: "type", params: { type: "object" }, message: "must be object" }];
+              return false;
+            }
+          }
+          var valid0 = _errs1 === errors;
+        } else {
+          var valid0 = true;
+        }
+        if (valid0) {
+          if (data.sequence !== void 0) {
+            let data4 = data.sequence;
+            const _errs8 = errors;
+            if (!(typeof data4 == "number" && (!(data4 % 1) && !isNaN(data4)))) {
+              validate698.errors = [{ instancePath: instancePath + "/sequence", schemaPath: "#/properties/sequence/type", keyword: "type", params: { type: "integer" }, message: "must be integer" }];
+              return false;
+            }
+            var valid0 = _errs8 === errors;
+          } else {
+            var valid0 = true;
+          }
+          if (valid0) {
+            if (data.interactionAgeMilliseconds !== void 0) {
+              let data5 = data.interactionAgeMilliseconds;
+              const _errs10 = errors;
+              if (!(typeof data5 == "number" && (!(data5 % 1) && !isNaN(data5)))) {
+                validate698.errors = [{ instancePath: instancePath + "/interactionAgeMilliseconds", schemaPath: "#/properties/interactionAgeMilliseconds/type", keyword: "type", params: { type: "integer" }, message: "must be integer" }];
+                return false;
+              }
+              var valid0 = _errs10 === errors;
+            } else {
+              var valid0 = true;
+            }
+            if (valid0) {
+              if (data.focused !== void 0) {
+                const _errs12 = errors;
+                if (typeof data.focused !== "boolean") {
+                  validate698.errors = [{ instancePath: instancePath + "/focused", schemaPath: "#/properties/focused/type", keyword: "type", params: { type: "boolean" }, message: "must be boolean" }];
+                  return false;
+                }
+                var valid0 = _errs12 === errors;
+              } else {
+                var valid0 = true;
+              }
+              if (valid0) {
+                if (data.visible !== void 0) {
+                  const _errs14 = errors;
+                  if (typeof data.visible !== "boolean") {
+                    validate698.errors = [{ instancePath: instancePath + "/visible", schemaPath: "#/properties/visible/type", keyword: "type", params: { type: "boolean" }, message: "must be boolean" }];
+                    return false;
+                  }
+                  var valid0 = _errs14 === errors;
+                } else {
+                  var valid0 = true;
+                }
+              }
+            }
+          }
+        }
+      }
+    } else {
+      validate698.errors = [{ instancePath, schemaPath: "#/type", keyword: "type", params: { type: "object" }, message: "must be object" }];
+      return false;
+    }
+  }
+  validate698.errors = vErrors;
+  return errors === 0;
+}
+validate698.evaluated = { "props": { "scope": true, "sequence": true, "interactionAgeMilliseconds": true, "focused": true, "visible": true }, "dynamicProps": false, "dynamicItems": false };
+var contract119 = validate699;
+var schema336 = { "type": "object", "properties": { "available": { "type": "boolean" }, "snapshots": { "type": "array", "items": { "type": "object", "properties": { "scope": { "type": "object", "properties": { "portal": { "enum": ["Client", "Staff"] }, "page": { "type": "string" }, "resourceId": { "type": ["string", "null"] } }, "required": ["portal", "page", "resourceId"] }, "generation": { "type": "string" }, "revision": { "type": "integer" }, "counts": { "type": "object", "properties": { "active": { "type": "integer" }, "idle": { "type": "integer" }, "away": { "type": "integer" }, "total": { "type": "integer" } }, "required": ["active", "idle", "away", "total"] }, "observedAt": { "type": "string", "format": "date-time" } }, "required": ["scope", "generation", "revision", "counts", "observedAt"] } } }, "required": ["available", "snapshots"], "$id": "https://contracts.medrunner.invalid/contract119" };
+function validate699(data, { instancePath = "", parentData, parentDataProperty, rootData = data, dynamicAnchors = {} } = {}) {
+  ;
+  let vErrors = null;
+  let errors = 0;
+  const evaluated0 = validate699.evaluated;
+  if (evaluated0.dynamicProps) {
+    evaluated0.props = void 0;
+  }
+  if (evaluated0.dynamicItems) {
+    evaluated0.items = void 0;
+  }
+  if (errors === 0) {
+    if (data && typeof data == "object" && !Array.isArray(data)) {
+      let missing0;
+      if (data.available === void 0 && (missing0 = "available") || data.snapshots === void 0 && (missing0 = "snapshots")) {
+        validate699.errors = [{ instancePath, schemaPath: "#/required", keyword: "required", params: { missingProperty: missing0 }, message: "must have required property '" + missing0 + "'" }];
+        return false;
+      } else {
+        if (data.available !== void 0) {
+          const _errs1 = errors;
+          if (typeof data.available !== "boolean") {
+            validate699.errors = [{ instancePath: instancePath + "/available", schemaPath: "#/properties/available/type", keyword: "type", params: { type: "boolean" }, message: "must be boolean" }];
+            return false;
+          }
+          var valid0 = _errs1 === errors;
+        } else {
+          var valid0 = true;
+        }
+        if (valid0) {
+          if (data.snapshots !== void 0) {
+            let data1 = data.snapshots;
+            const _errs3 = errors;
+            if (errors === _errs3) {
+              if (Array.isArray(data1)) {
+                var valid1 = true;
+                const len0 = data1.length;
+                for (let i0 = 0; i0 < len0; i0++) {
+                  let data2 = data1[i0];
+                  const _errs5 = errors;
+                  if (errors === _errs5) {
+                    if (data2 && typeof data2 == "object" && !Array.isArray(data2)) {
+                      let missing1;
+                      if (data2.scope === void 0 && (missing1 = "scope") || data2.generation === void 0 && (missing1 = "generation") || data2.revision === void 0 && (missing1 = "revision") || data2.counts === void 0 && (missing1 = "counts") || data2.observedAt === void 0 && (missing1 = "observedAt")) {
+                        validate699.errors = [{ instancePath: instancePath + "/snapshots/" + i0, schemaPath: "#/properties/snapshots/items/required", keyword: "required", params: { missingProperty: missing1 }, message: "must have required property '" + missing1 + "'" }];
+                        return false;
+                      } else {
+                        if (data2.scope !== void 0) {
+                          let data3 = data2.scope;
+                          const _errs7 = errors;
+                          if (errors === _errs7) {
+                            if (data3 && typeof data3 == "object" && !Array.isArray(data3)) {
+                              let missing2;
+                              if (data3.portal === void 0 && (missing2 = "portal") || data3.page === void 0 && (missing2 = "page") || data3.resourceId === void 0 && (missing2 = "resourceId")) {
+                                validate699.errors = [{ instancePath: instancePath + "/snapshots/" + i0 + "/scope", schemaPath: "#/properties/snapshots/items/properties/scope/required", keyword: "required", params: { missingProperty: missing2 }, message: "must have required property '" + missing2 + "'" }];
+                                return false;
+                              } else {
+                                if (data3.portal !== void 0) {
+                                  let data4 = data3.portal;
+                                  const _errs9 = errors;
+                                  if (!(data4 === "Client" || data4 === "Staff")) {
+                                    validate699.errors = [{ instancePath: instancePath + "/snapshots/" + i0 + "/scope/portal", schemaPath: "#/properties/snapshots/items/properties/scope/properties/portal/enum", keyword: "enum", params: { allowedValues: schema336.properties.snapshots.items.properties.scope.properties.portal.enum }, message: "must be equal to one of the allowed values" }];
+                                    return false;
+                                  }
+                                  var valid3 = _errs9 === errors;
+                                } else {
+                                  var valid3 = true;
+                                }
+                                if (valid3) {
+                                  if (data3.page !== void 0) {
+                                    const _errs10 = errors;
+                                    if (typeof data3.page !== "string") {
+                                      validate699.errors = [{ instancePath: instancePath + "/snapshots/" + i0 + "/scope/page", schemaPath: "#/properties/snapshots/items/properties/scope/properties/page/type", keyword: "type", params: { type: "string" }, message: "must be string" }];
+                                      return false;
+                                    }
+                                    var valid3 = _errs10 === errors;
+                                  } else {
+                                    var valid3 = true;
+                                  }
+                                  if (valid3) {
+                                    if (data3.resourceId !== void 0) {
+                                      let data6 = data3.resourceId;
+                                      const _errs12 = errors;
+                                      if (typeof data6 !== "string" && data6 !== null) {
+                                        validate699.errors = [{ instancePath: instancePath + "/snapshots/" + i0 + "/scope/resourceId", schemaPath: "#/properties/snapshots/items/properties/scope/properties/resourceId/type", keyword: "type", params: { type: schema336.properties.snapshots.items.properties.scope.properties.resourceId.type }, message: "must be string,null" }];
+                                        return false;
+                                      }
+                                      var valid3 = _errs12 === errors;
+                                    } else {
+                                      var valid3 = true;
+                                    }
+                                  }
+                                }
+                              }
+                            } else {
+                              validate699.errors = [{ instancePath: instancePath + "/snapshots/" + i0 + "/scope", schemaPath: "#/properties/snapshots/items/properties/scope/type", keyword: "type", params: { type: "object" }, message: "must be object" }];
+                              return false;
+                            }
+                          }
+                          var valid2 = _errs7 === errors;
+                        } else {
+                          var valid2 = true;
+                        }
+                        if (valid2) {
+                          if (data2.generation !== void 0) {
+                            const _errs14 = errors;
+                            if (typeof data2.generation !== "string") {
+                              validate699.errors = [{ instancePath: instancePath + "/snapshots/" + i0 + "/generation", schemaPath: "#/properties/snapshots/items/properties/generation/type", keyword: "type", params: { type: "string" }, message: "must be string" }];
+                              return false;
+                            }
+                            var valid2 = _errs14 === errors;
+                          } else {
+                            var valid2 = true;
+                          }
+                          if (valid2) {
+                            if (data2.revision !== void 0) {
+                              let data8 = data2.revision;
+                              const _errs16 = errors;
+                              if (!(typeof data8 == "number" && (!(data8 % 1) && !isNaN(data8)))) {
+                                validate699.errors = [{ instancePath: instancePath + "/snapshots/" + i0 + "/revision", schemaPath: "#/properties/snapshots/items/properties/revision/type", keyword: "type", params: { type: "integer" }, message: "must be integer" }];
+                                return false;
+                              }
+                              var valid2 = _errs16 === errors;
+                            } else {
+                              var valid2 = true;
+                            }
+                            if (valid2) {
+                              if (data2.counts !== void 0) {
+                                let data9 = data2.counts;
+                                const _errs18 = errors;
+                                if (errors === _errs18) {
+                                  if (data9 && typeof data9 == "object" && !Array.isArray(data9)) {
+                                    let missing3;
+                                    if (data9.active === void 0 && (missing3 = "active") || data9.idle === void 0 && (missing3 = "idle") || data9.away === void 0 && (missing3 = "away") || data9.total === void 0 && (missing3 = "total")) {
+                                      validate699.errors = [{ instancePath: instancePath + "/snapshots/" + i0 + "/counts", schemaPath: "#/properties/snapshots/items/properties/counts/required", keyword: "required", params: { missingProperty: missing3 }, message: "must have required property '" + missing3 + "'" }];
+                                      return false;
+                                    } else {
+                                      if (data9.active !== void 0) {
+                                        let data10 = data9.active;
+                                        const _errs20 = errors;
+                                        if (!(typeof data10 == "number" && (!(data10 % 1) && !isNaN(data10)))) {
+                                          validate699.errors = [{ instancePath: instancePath + "/snapshots/" + i0 + "/counts/active", schemaPath: "#/properties/snapshots/items/properties/counts/properties/active/type", keyword: "type", params: { type: "integer" }, message: "must be integer" }];
+                                          return false;
+                                        }
+                                        var valid4 = _errs20 === errors;
+                                      } else {
+                                        var valid4 = true;
+                                      }
+                                      if (valid4) {
+                                        if (data9.idle !== void 0) {
+                                          let data11 = data9.idle;
+                                          const _errs22 = errors;
+                                          if (!(typeof data11 == "number" && (!(data11 % 1) && !isNaN(data11)))) {
+                                            validate699.errors = [{ instancePath: instancePath + "/snapshots/" + i0 + "/counts/idle", schemaPath: "#/properties/snapshots/items/properties/counts/properties/idle/type", keyword: "type", params: { type: "integer" }, message: "must be integer" }];
+                                            return false;
+                                          }
+                                          var valid4 = _errs22 === errors;
+                                        } else {
+                                          var valid4 = true;
+                                        }
+                                        if (valid4) {
+                                          if (data9.away !== void 0) {
+                                            let data12 = data9.away;
+                                            const _errs24 = errors;
+                                            if (!(typeof data12 == "number" && (!(data12 % 1) && !isNaN(data12)))) {
+                                              validate699.errors = [{ instancePath: instancePath + "/snapshots/" + i0 + "/counts/away", schemaPath: "#/properties/snapshots/items/properties/counts/properties/away/type", keyword: "type", params: { type: "integer" }, message: "must be integer" }];
+                                              return false;
+                                            }
+                                            var valid4 = _errs24 === errors;
+                                          } else {
+                                            var valid4 = true;
+                                          }
+                                          if (valid4) {
+                                            if (data9.total !== void 0) {
+                                              let data13 = data9.total;
+                                              const _errs26 = errors;
+                                              if (!(typeof data13 == "number" && (!(data13 % 1) && !isNaN(data13)))) {
+                                                validate699.errors = [{ instancePath: instancePath + "/snapshots/" + i0 + "/counts/total", schemaPath: "#/properties/snapshots/items/properties/counts/properties/total/type", keyword: "type", params: { type: "integer" }, message: "must be integer" }];
+                                                return false;
+                                              }
+                                              var valid4 = _errs26 === errors;
+                                            } else {
+                                              var valid4 = true;
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  } else {
+                                    validate699.errors = [{ instancePath: instancePath + "/snapshots/" + i0 + "/counts", schemaPath: "#/properties/snapshots/items/properties/counts/type", keyword: "type", params: { type: "object" }, message: "must be object" }];
+                                    return false;
+                                  }
+                                }
+                                var valid2 = _errs18 === errors;
+                              } else {
+                                var valid2 = true;
+                              }
+                              if (valid2) {
+                                if (data2.observedAt !== void 0) {
+                                  let data14 = data2.observedAt;
+                                  const _errs28 = errors;
+                                  if (errors === _errs28) {
+                                    if (errors === _errs28) {
+                                      if (typeof data14 === "string") {
+                                        if (!formats2.validate(data14)) {
+                                          validate699.errors = [{ instancePath: instancePath + "/snapshots/" + i0 + "/observedAt", schemaPath: "#/properties/snapshots/items/properties/observedAt/format", keyword: "format", params: { format: "date-time" }, message: 'must match format "date-time"' }];
+                                          return false;
+                                        }
+                                      } else {
+                                        validate699.errors = [{ instancePath: instancePath + "/snapshots/" + i0 + "/observedAt", schemaPath: "#/properties/snapshots/items/properties/observedAt/type", keyword: "type", params: { type: "string" }, message: "must be string" }];
+                                        return false;
+                                      }
+                                    }
+                                  }
+                                  var valid2 = _errs28 === errors;
+                                } else {
+                                  var valid2 = true;
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    } else {
+                      validate699.errors = [{ instancePath: instancePath + "/snapshots/" + i0, schemaPath: "#/properties/snapshots/items/type", keyword: "type", params: { type: "object" }, message: "must be object" }];
+                      return false;
+                    }
+                  }
+                  var valid1 = _errs5 === errors;
+                  if (!valid1) {
+                    break;
+                  }
+                }
+              } else {
+                validate699.errors = [{ instancePath: instancePath + "/snapshots", schemaPath: "#/properties/snapshots/type", keyword: "type", params: { type: "array" }, message: "must be array" }];
+                return false;
+              }
+            }
+            var valid0 = _errs3 === errors;
+          } else {
+            var valid0 = true;
+          }
+        }
+      }
+    } else {
+      validate699.errors = [{ instancePath, schemaPath: "#/type", keyword: "type", params: { type: "object" }, message: "must be object" }];
+      return false;
+    }
+  }
+  validate699.errors = vErrors;
+  return errors === 0;
+}
+validate699.evaluated = { "props": { "available": true, "snapshots": true }, "dynamicProps": false, "dynamicItems": false };
 export {
   contract0,
   contract1,
@@ -25848,6 +26238,8 @@ export {
   contract115,
   contract116,
   contract117,
+  contract118,
+  contract119,
   contract12,
   contract13,
   contract14,

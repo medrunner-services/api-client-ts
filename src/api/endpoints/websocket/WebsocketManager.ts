@@ -42,7 +42,7 @@ export default class WebsocketManager {
     this.logger = logger;
   }
 
-  public async establishConnection(): Promise<HubConnection> {
+  public async establishConnection(hubPath = "/hub/emergency"): Promise<HubConnection> {
     const connection = new HubConnectionBuilder()
       .withAutomaticReconnect({
         nextRetryDelayInMilliseconds: retryContext => {
@@ -50,7 +50,7 @@ export default class WebsocketManager {
           return Math.min(500 * Math.pow(2, retryContext.previousRetryCount), 5000);
         },
       })
-      .withUrl(`${this.config.baseUrl}/hub/emergency`, {
+      .withUrl(`${this.config.baseUrl}${hubPath}`, {
         withCredentials: this.config.cookieAuth,
 
         accessTokenFactory: async (): Promise<string> =>

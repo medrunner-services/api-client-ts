@@ -1,0 +1,71 @@
+import { HubConnectionState } from "@microsoft/signalr";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { PresenceClient } from "../../src/api/presence/PresenceClient";
+
+const scope = { portal: "Staff" as const, page: "emergency", resourceId: "resource-a" };
+const snapshot = (revision: number, generation = "generation") => ({ scope, revision, generation,
+  counts: { active: 1, idle: 0, away: 0, total: 1 }, observedAt: new Date().toISOString() });
+
+function setup() {
+  vi.useFakeTimers();
+  vi.stubGlobal("window", Object.assign(new EventTarget(), {}));
+  vi.stubGlobal("document", Object.assign(new EventTarget(), { hasFocus: () => true, visibilityState: "visible" }));
+  const handlers = new Map<string, (value?: unknown) => void>();
+  const connection = {
+    state: HubConnectionState.Disconnected,
+    on: vi.fn((name, handler) => handlers.set(name, handler)), off: vi.fn(),
+    onclose: vi.fn(), onreconnecting: vi.fn(), onreconnected: vi.fn(),
+    start: vi.fn(async () => { connection.state = HubConnectionState.Connected; }),
+    stop: vi.fn(async () => { connection.state = HubConnectionState.Disconnected; }),
+    invoke: vi.fn(async () => ({ available: true, snapshots: [snapshot(1)] })),
+  };
+  const changed = vi.fn();
+  const initialize = vi.fn(async () => connection as never);
+  const client = new PresenceClient(initialize, changed);
+  client.setScope(scope);
+  return { client, changed, initialize, connection, handlers };
+}
+afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
+
+describe("presence lifecycle", () => {
+  it("retries an initial failure and reports again without inventing interaction", async () => {
+    const { client, initialize, connection } = setup();
+    initialize.mockRejectedValueOnce(new Error("offline"));
+    client.start();
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(initialize).toHaveBeenCalledTimes(2);
+    expect(connection.invoke).toHaveBeenCalledWith("Report", expect.objectContaining({ sequence: 1, scope }));
+    await vi.advanceTimersByTimeAsync(30_000);
+    expect(connection.invoke.mock.calls.length).toBeGreaterThan(1);
+    await client.stop();
+  });
+  it("ignores superseded and unknown-generation broadcasts", async () => {
+    const { client, changed, handlers } = setup();
+    client.start(); await vi.advanceTimersByTimeAsync(1);
+    handlers.get("PresenceChanged")!(snapshot(3));
+    const count = changed.mock.calls.length;
+    handlers.get("PresenceChanged")!(snapshot(2));
+    handlers.get("PresenceChanged")!(snapshot(10, "old-generation"));
+    expect(changed).toHaveBeenCalledTimes(count);
+    expect(changed.mock.lastCall![0].snapshots[0].revision).toBe(3);
+    await client.stop();
+  });
+  it("rejects updates from the previous page after navigation", async () => {
+    const { client, changed, handlers } = setup();
+    client.start(); await vi.advanceTimersByTimeAsync(1);
+    client.setScope({ ...scope, resourceId: "resource-b" });
+    const count = changed.mock.calls.length;
+    handlers.get("PresenceChanged")!(snapshot(4));
+    expect(changed).toHaveBeenCalledTimes(count);
+    await client.stop();
+  });
+  it("does not start a connection when disposed during initialization", async () => {
+    const { client, connection, initialize } = setup();
+    let resolve!: (value: never) => void;
+    initialize.mockImplementationOnce(() => new Promise<never>(done => { resolve = done; }));
+    client.start(); await client.stop(); resolve(connection as never);
+    await vi.advanceTimersByTimeAsync(1);
+    expect(connection.start).not.toHaveBeenCalled();
+    expect(connection.stop).toHaveBeenCalledOnce();
+  });
+});

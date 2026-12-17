@@ -31,4 +31,9 @@ export default class WebsocketEndpoint extends ApiEndpoint {
     }
     return await this.websocketManager.establishConnection();
   }
+
+  /** Creates an independent presence connection using the same token lifecycle. */
+  public async initializePresence(): Promise<HubConnection> {
+    return await this.websocketManager.establishConnection("/hub/presence");
+  }
 }

@@ -15,7 +15,8 @@
     "update-packages": "pnpm ncu",
     "contracts:generate": "node scripts/generate-contracts.mjs",
     "contracts:check": "pnpm run contracts:generate && git diff --exit-code -- src/contracts/generated",
-    "contracts:import": "node scripts/import-contracts.mjs"
+    "contracts:import": "node scripts/import-contracts.mjs",
+    "prepare": "pnpm run build"
   },
   "publishConfig": {
     "access": "public",

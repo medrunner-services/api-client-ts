@@ -1,0 +1,139 @@
+import { type HubConnection, HubConnectionState } from "@microsoft/signalr";
+
+import { parseEvent } from "../../contracts/ApiContract";
+import type { PresenceReport, PresenceResult } from "../../contracts/generated/events";
+import type { PresenceScope, PresenceSnapshot } from "./PresenceTypes";
+
+/** A single owner of browser observations, retries and revisioned presence snapshots. */
+export class PresenceClient {
+  private connection?: HubConnection;
+  private timer?: ReturnType<typeof setInterval>;
+  private scope?: PresenceScope;
+  private sequence = 0;
+  private interaction = performance.now();
+  private lastReport = -Infinity;
+  private dirty = true;
+  private busy = false;
+  private disposed = false;
+  private snapshots = new Map<string, PresenceSnapshot>();
+
+  constructor(
+    private readonly initialize: () => Promise<HubConnection>,
+    private readonly changed: (value: PresenceResult) => void,
+  ) {}
+
+  private activity = (event: Event): void => {
+    if (!event.isTrusted) return;
+    this.interaction = performance.now();
+    this.dirty = true;
+  };
+  private visibility = (): void => {
+    this.dirty = true;
+  };
+  private unavailable = (): void => {
+    if (!this.disposed) this.changed({ available: false, snapshots: [] });
+  };
+
+  setScope(scope: PresenceScope): void {
+    if (JSON.stringify(this.scope) === JSON.stringify(scope)) return;
+    this.scope = scope;
+    this.snapshots.clear();
+    this.dirty = true;
+    this.unavailable();
+  }
+
+  start(): void {
+    if (this.timer || this.disposed) return;
+    for (const event of ["pointerdown", "pointermove", "keydown", "touchstart", "scroll", "focus"])
+      window.addEventListener(event, this.activity, { passive: true });
+    window.addEventListener("blur", this.visibility);
+    document.addEventListener("visibilitychange", this.visibility);
+    this.timer = setInterval(() => {
+      void this.tick();
+    }, 1000);
+    void this.tick();
+  }
+
+  private receive = (value: unknown): void => {
+    try {
+      const payload = parseEvent("PresenceResult", { available: true, snapshots: [value] });
+      const snapshot = payload.snapshots[0];
+      const key = JSON.stringify(snapshot.scope);
+      const current = this.snapshots.get(key);
+      // Only a report response can establish a scope generation after a restart.
+      if (!current || current.generation !== snapshot.generation || snapshot.revision < current.revision) return;
+      this.snapshots.set(key, snapshot);
+      this.changed({ available: true, snapshots: [...this.snapshots.values()] });
+    } catch {
+      this.unavailable();
+    }
+  };
+
+  private async tick(): Promise<void> {
+    if (this.disposed || this.busy || !this.scope) return;
+    this.busy = true;
+    try {
+      if (!this.connection) {
+        const connection = await this.initialize();
+        if (this.disposed) {
+          await connection.stop();
+          return;
+        }
+        this.connection = connection;
+        connection.on("PresenceChanged", this.receive);
+        connection.onreconnecting(this.unavailable);
+        connection.onclose(this.unavailable);
+        connection.onreconnected(() => {
+          this.dirty = true;
+          this.lastReport = -Infinity;
+          this.unavailable();
+        });
+      }
+      if (this.connection.state === HubConnectionState.Disconnected) {
+        await this.connection.start();
+        this.lastReport = -Infinity;
+      }
+      if (this.connection.state !== HubConnectionState.Connected) return;
+      if (!this.dirty && performance.now() - this.lastReport < 30_000) return;
+      const scope = this.scope;
+      this.dirty = false;
+      const report: PresenceReport = {
+        scope,
+        sequence: ++this.sequence,
+        interactionAgeMilliseconds: Math.floor(performance.now() - this.interaction),
+        focused: document.hasFocus(),
+        visible: document.visibilityState === "visible",
+      };
+      const result = parseEvent("PresenceResult", await this.connection.invoke("Report", report));
+      if (this.disposed || scope !== this.scope) return;
+      if (!result.available) {
+        this.unavailable();
+        return;
+      }
+      for (const snapshot of result.snapshots) {
+        const key = JSON.stringify(snapshot.scope);
+        const current = this.snapshots.get(key);
+        if (!current || current.generation !== snapshot.generation || snapshot.revision >= current.revision)
+          this.snapshots.set(key, snapshot);
+      }
+      this.lastReport = performance.now();
+      this.changed({ available: true, snapshots: [...this.snapshots.values()] });
+    } catch {
+      this.unavailable();
+    } finally {
+      this.busy = false;
+    }
+  }
+
+  async stop(): Promise<void> {
+    this.disposed = true;
+    clearInterval(this.timer);
+    for (const event of ["pointerdown", "pointermove", "keydown", "touchstart", "scroll", "focus"])
+      window.removeEventListener(event, this.activity);
+    window.removeEventListener("blur", this.visibility);
+    document.removeEventListener("visibilitychange", this.visibility);
+    this.connection?.off("PresenceChanged", this.receive);
+    await this.connection?.stop();
+    this.unavailable();
+  }
+}
