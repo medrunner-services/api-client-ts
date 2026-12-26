@@ -2,7 +2,7 @@
   "name": "@medrunner/api-client",
   "version": "0.7.0-dev.3",
   "description": "Wrapper library for the Medrunner API",
-  "packageManager": "pnpm@11.29.0",
+  "packageManager": "pnpm@11.29.1",
   "scripts": {
     "build": "pnpm run contracts:generate && tsup && node scripts/check-package.mjs",
     "test": "pnpm run build && vitest run",
